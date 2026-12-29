@@ -541,7 +541,7 @@ export async function getSharedNutOrgSessionOrSkip(mochaContext: Mocha.Context):
  * Listed in one place so a scenario that starts deploying a class is declared here at the same
  * time, instead of being hunted down the day the coverage gate starts failing.
  */
-const NUT_DEPLOYED_APEX_PATTERNS = ['HardisNutImpact%'];
+const NUT_DEPLOYED_APEX_PATTERNS = ['HardisNutImpact%', 'HardisNutCompare%'];
 
 /**
  * Remove from a reused org the Apex classes a previous run deployed into it.

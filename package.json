@@ -250,6 +250,7 @@
       "command": "node ./scripts/run-if-ci.mjs tsc -p \"./test\" --pretty",
       "files": [
         "test/**/*.ts",
+        ".claude/skills/e2e/scenarios/**/*.ts",
         "**/tsconfig.json"
       ],
       "output": []

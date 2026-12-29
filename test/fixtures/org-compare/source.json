@@ -1,0 +1,1909 @@
+{
+ "namespace": "acme",
+ "apiVersion": "68.0",
+ "describedTypes": [
+  "InstalledPackage",
+  "CustomLabels",
+  "StaticResource",
+  "Scontrol",
+  "Certificate",
+  "LightningMessageChannel",
+  "LightningComponentBundle",
+  "AuraDefinitionBundle",
+  "ApexComponent",
+  "ApexPage",
+  "Queue",
+  "InboundNetworkConnection",
+  "OutboundNetworkConnection",
+  "ExternalAuthIdentityProvider",
+  "ExternalCredential",
+  "NamedCredential",
+  "ExternalDataSource",
+  "CatalogedApiArtifactVersionInfo",
+  "CatalogedApi",
+  "CatalogedApiVersion",
+  "ExternalServiceRegistration",
+  "Role",
+  "Group",
+  "GlobalValueSet",
+  "StandardValueSet",
+  "CustomPermission",
+  "CustomObject",
+  "ReportType",
+  "Report",
+  "Dashboard",
+  "AnalyticSnapshot",
+  "CustomFeedFilter",
+  "TagSet",
+  "Layout",
+  "Document",
+  "CustomPageWebLink",
+  "Letterhead",
+  "EmailTemplate",
+  "QuickAction",
+  "UiFormatSpecificationSet",
+  "FlexiPage",
+  "UIBundle",
+  "CustomTab",
+  "CustomApplicationComponent",
+  "CustomApplication",
+  "CustomMetadata",
+  "Flow",
+  "FlowDefinition",
+  "FlowTest",
+  "FlowValueMap",
+  "ProcessFlowMigration",
+  "ContentAsset",
+  "ContentWorkspace",
+  "Workflow",
+  "AssignmentRules",
+  "AutoResponseRules",
+  "EscalationRules",
+  "PostTemplate",
+  "ApprovalProcess",
+  "HomePageComponent",
+  "HomePageLayout",
+  "CustomObjectTranslation",
+  "GlobalValueSetTranslation",
+  "StandardValueSetTranslation",
+  "DataWeaveResource",
+  "ApexClass",
+  "ApexTrigger",
+  "ApexTestSuite",
+  "Profile",
+  "PermissionSet",
+  "MutingPermissionSet",
+  "PermissionSetGroup",
+  "ScopedAccess",
+  "ProfilePasswordPolicy",
+  "ProfileSessionSetting",
+  "MyDomainDiscoverableLogin",
+  "BlacklistedConsumer",
+  "OauthCustomScope",
+  "OauthTokenExchangeHandler",
+  "UserProvisioningConfig",
+  "CustomNotificationType",
+  "ExternalClientApplication",
+  "ExtlClntAppOauthSettings",
+  "ExtlClntAppGlobalOauthSettings",
+  "ExtlClntAppOauthSecuritySettings",
+  "ExtlClntAppOauthConfigurablePolicies",
+  "ExtlClntAppConfigurablePolicies",
+  "ExtlClntAppMobileSettings",
+  "ExtlClntAppMobileConfigurablePolicies",
+  "ExtlClntAppCanvasSettings",
+  "ExtlClntAppSamlConfigurablePolicies",
+  "MobileSecurityAssignment",
+  "ExtlClntAppPushSettings",
+  "ExtlClntAppPushConfigurablePolicies",
+  "ExtlClntAppNotificationSettings",
+  "DataCategoryGroup",
+  "RemoteSiteSetting",
+  "CspTrustedSite",
+  "RedirectWhitelistUrl",
+  "MatchingRules",
+  "DuplicateRule",
+  "CleanDataService",
+  "CustomIndex",
+  "AuthProvider",
+  "EclairGeoData",
+  "WaveAnalyticAssetCollection",
+  "AppFrameworkApp",
+  "AppFrameworkTemplateBundle",
+  "ApexEmailNotifications",
+  "ContentWorkspacePermission",
+  "IPAddressRange",
+  "DgtAssetMgmtProvider",
+  "DgtAssetMgmtPrvdLghtCpnt",
+  "ChannelLayout",
+  "CustomSite",
+  "PrivacyPolicyDefinition",
+  "BriefcaseDefinition",
+  "ApiNamedQuery",
+  "LightningOutApp",
+  "SharingRules",
+  "SharingSet",
+  "IframeWhiteListUrlSettings",
+  "Community",
+  "ChatterExtension",
+  "AIApplication",
+  "AIApplicationConfig",
+  "MLPredictionDefinition",
+  "MLRecommendationDefinition",
+  "MLDataDefinition",
+  "PlatformEventChannel",
+  "PlatformEventChannelMember",
+  "EventRelayConfig",
+  "ManagedEventSubscription",
+  "CallCenter",
+  "MilestoneType",
+  "EntitlementProcess",
+  "EntitlementTemplate",
+  "PublicKeyCertificate",
+  "PublicKeyCertificateSet",
+  "MessagingChannel",
+  "CanvasMetadata",
+  "MobileApplicationDetail",
+  "ConnectedApp",
+  "AppMenu",
+  "NotificationTypeConfig",
+  "DelegateGroup",
+  "BrandingSet",
+  "CommunityThemeDefinition",
+  "CommunityTemplateDefinition",
+  "ManagedContentType",
+  "ExperiencePropertyTypeBundle",
+  "UiWidgetBundle",
+  "LightningTypeBundle",
+  "ContentTypeBundle",
+  "DigitalExperienceBundle",
+  "SiteDotCom",
+  "DigitalExperienceConfig",
+  "ExperienceBundle",
+  "ExperienceContainer",
+  "Network",
+  "NetworkBranding",
+  "NavigationMenu",
+  "Audience",
+  "FlowCategory",
+  "LightningBolt",
+  "LightningExperienceTheme",
+  "LightningOnboardingConfig",
+  "CustomHelpMenuSection",
+  "Prompt",
+  "ManagedTopics",
+  "PersonAccountOwnerPowerUser",
+  "KeywordList",
+  "UserCriteria",
+  "ModerationRule",
+  "CMSConnectSource",
+  "SamlSsoConfig",
+  "CorsWhitelistOrigin",
+  "ActionLinkGroupTemplate",
+  "TransactionSecurityPolicy",
+  "ConversationMessageDefinition",
+  "SynonymDictionary",
+  "PathAssistant",
+  "AnimationRule",
+  "LeadConvertSettings",
+  "LiveChatSensitiveDataRule",
+  "PlatformCachePartition",
+  "TopicsForObjects",
+  "RestrictionRule",
+  "FieldRestrictionRule",
+  "RecommendationStrategy",
+  "EmailServicesFunction",
+  "PaymentGatewayProvider",
+  "GatewayProviderPaymentMethodType",
+  "ActionLauncherItemDef",
+  "RecordActionDeployment",
+  "ChoiceList",
+  "EmbeddedServiceConfig",
+  "EmbeddedServiceBranding",
+  "EmbeddedServiceFlowConfig",
+  "EmbeddedServiceMenuSettings",
+  "CallCoachingMediaProvider",
+  "ConvIntelligenceSignalRule",
+  "PermissionSetLicenseDefinition",
+  "SearchCustomization",
+  "SearchOrgWideObjectConfig",
+  "InvocableActionExtension",
+  "PlatformEventSubscriberConfig",
+  "MobileSecurityPolicy",
+  "MobSecurityCertPinConfig",
+  "PortalDelegablePermissionSet",
+  "StaticDynamicValMapping",
+  "McpServerDefinition",
+  "DebugLevel",
+  "SecurityCustomBaseline",
+  "SrvcMgmtCollabAppObjDef",
+  "ReplyEmailConfig",
+  "PlatformEventMigration",
+  "SrvcMgmtCollabAppFldDef",
+  "EngmtChannelTypeConfig",
+  "MailAppOwaWhitelist",
+  "SelfSvcPortalTopic",
+  "AgenticCtxtDecorDefinition",
+  "Settings"
+ ],
+ "lists": {
+  "CustomObject": {
+   "result": [
+    {
+     "fullName": "Lc_Conf__mdt",
+     "fileName": "objects/Lc_Conf__mdt.object",
+     "type": "CustomObject",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Priv__c",
+     "fileName": "objects/Lc_Priv__c.object",
+     "type": "CustomObject",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Account",
+     "fileName": "objects/Account.object",
+     "type": "CustomObject",
+     "namespacePrefix": ""
+    },
+    {
+     "fullName": "Lc_Thing__c",
+     "fileName": "objects/Lc_Thing__c.object",
+     "type": "CustomObject",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "BusinessProcess": {
+   "result": []
+  },
+  "CompactLayout": {
+   "result": []
+  },
+  "CustomField": {
+   "result": [
+    {
+     "fullName": "Lc_Thing__c.Lc_Account__c",
+     "fileName": "objects/Lc_Thing__c.object",
+     "type": "CustomField",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Thing__c.Lc_Text__c",
+     "fileName": "objects/Lc_Thing__c.object",
+     "type": "CustomField",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Thing__c.Lc_Number__c",
+     "fileName": "objects/Lc_Thing__c.object",
+     "type": "CustomField",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Conf__mdt.Lc_Val__c",
+     "fileName": "objects/Lc_Conf__mdt.object",
+     "type": "CustomField",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Thing__c.Lc_Pick__c",
+     "fileName": "objects/Lc_Thing__c.object",
+     "type": "CustomField",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Thing__c.Lc_Date__c",
+     "fileName": "objects/Lc_Thing__c.object",
+     "type": "CustomField",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Account.Lc_Shared__c",
+     "fileName": "objects/Account.object",
+     "type": "CustomField",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Account.Lc_OnlyA__c",
+     "fileName": "objects/Account.object",
+     "type": "CustomField",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "FieldSet": {
+   "result": []
+  },
+  "Index": {
+   "result": []
+  },
+  "ListView": {
+   "result": [
+    {
+     "fullName": "DelegatedAccount.My_External_Managed_Accounts",
+     "fileName": "objects/DelegatedAccount.object",
+     "type": "ListView",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "DelegatedAccount.All_External_Managed_Accounts",
+     "fileName": "objects/DelegatedAccount.object",
+     "type": "ListView",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Thing__c.Lc_List",
+     "fileName": "objects/Lc_Thing__c.object",
+     "type": "ListView",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Customer.All_Customers",
+     "fileName": "objects/Customer.object",
+     "type": "ListView",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "RecordType": {
+   "result": [
+    {
+     "fullName": "Lc_Thing__c.Lc_Main",
+     "fileName": "objects/Lc_Thing__c.object",
+     "type": "RecordType",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "SharingReason": {
+   "result": []
+  },
+  "ValidationRule": {
+   "result": [
+    {
+     "fullName": "Lc_Thing__c.Lc_Rule",
+     "fileName": "objects/Lc_Thing__c.object",
+     "type": "ValidationRule",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "WebLink": {
+   "result": [
+    {
+     "fullName": "Account.Billing",
+     "fileName": "objects/Account.object",
+     "type": "WebLink",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Thing__c.Lc_Link",
+     "fileName": "objects/Lc_Thing__c.object",
+     "type": "WebLink",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "Workflow": {
+   "result": [
+    {
+     "fullName": "Lc_Thing__c",
+     "fileName": "Workflow/Lc_Thing__c.workflow",
+     "type": "Workflow",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "WorkflowAlert": {
+   "result": []
+  },
+  "WorkflowFieldUpdate": {
+   "result": [
+    {
+     "fullName": "Lc_Thing__c.Lc_Update",
+     "fileName": "workflows/Lc_Thing__c.workflow",
+     "type": "WorkflowFieldUpdate",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "WorkflowFlowAction": {
+   "error": {
+    "name": "sf:INVALID_TYPE",
+    "errorCode": "sf:INVALID_TYPE",
+    "message": "INVALID_TYPE: Cannot use: WorkflowFlowAction in this organization"
+   }
+  },
+  "WorkflowKnowledgePublish": {
+   "result": []
+  },
+  "WorkflowOutboundMessage": {
+   "result": []
+  },
+  "WorkflowRule": {
+   "result": []
+  },
+  "WorkflowSend": {
+   "result": []
+  },
+  "WorkflowTask": {
+   "result": []
+  },
+  "SharingRules": {
+   "result": [
+    {
+     "fullName": "Lc_Thing__c",
+     "fileName": "sharingRules/Lc_Thing__c.sharingRules",
+     "type": "SharingRules",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Priv__c",
+     "fileName": "sharingRules/Lc_Priv__c.sharingRules",
+     "type": "SharingRules",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "SharingCriteriaRule": {
+   "result": [
+    {
+     "fullName": "Lc_Priv__c.Lc_Share",
+     "fileName": "sharingRules/Lc_Priv__c.sharingRules",
+     "type": "SharingCriteriaRule"
+    }
+   ]
+  },
+  "SharingGuestRule": {
+   "result": []
+  },
+  "SharingOwnerRule": {
+   "result": [
+    {
+     "fullName": "Lc_Priv__c.Lc_Owner",
+     "fileName": "sharingRules/Lc_Priv__c.sharingRules",
+     "type": "SharingOwnerRule"
+    }
+   ]
+  },
+  "SharingTerritoryRule": {
+   "error": {
+    "name": "sf:INVALID_TYPE",
+    "errorCode": "sf:INVALID_TYPE",
+    "message": "INVALID_TYPE: Cannot use: SharingTerritoryRule in this organization"
+   }
+  },
+  "ApexClass": {
+   "result": [
+    {
+     "fullName": "LcCase",
+     "fileName": "classes/LcCase.cls",
+     "type": "ApexClass",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "LcLines",
+     "fileName": "classes/LcLines.cls",
+     "type": "ApexClass",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "LcCalc",
+     "fileName": "classes/LcCalc.cls",
+     "type": "ApexClass",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "ApexTrigger": {
+   "result": [
+    {
+     "fullName": "LcThingTrigger",
+     "fileName": "triggers/LcThingTrigger.trigger",
+     "type": "ApexTrigger",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "AuraDefinitionBundle": {
+   "result": [
+    {
+     "fullName": "LcAura",
+     "fileName": "aura/LcAura",
+     "type": "AuraDefinitionBundle",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "CustomApplication": {
+   "result": [
+    {
+     "fullName": "Lc_App",
+     "fileName": "applications/Lc_App.app",
+     "type": "CustomApplication",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "CustomLabel": {
+   "result": [
+    {
+     "fullName": "Lc_Space",
+     "fileName": "labels/CustomLabels.labels",
+     "type": "CustomLabel",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_One",
+     "fileName": "labels/CustomLabels.labels",
+     "type": "CustomLabel",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Three",
+     "fileName": "labels/CustomLabels.labels",
+     "type": "CustomLabel",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Zero",
+     "fileName": "labels/CustomLabels.labels",
+     "type": "CustomLabel",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Two",
+     "fileName": "labels/CustomLabels.labels",
+     "type": "CustomLabel",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Num",
+     "fileName": "labels/CustomLabels.labels",
+     "type": "CustomLabel",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Long",
+     "fileName": "labels/CustomLabels.labels",
+     "type": "CustomLabel",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Entity",
+     "fileName": "labels/CustomLabels.labels",
+     "type": "CustomLabel",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Lines",
+     "fileName": "labels/CustomLabels.labels",
+     "type": "CustomLabel",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "CustomLabels": {
+   "result": [
+    {
+     "fullName": "CustomLabels",
+     "fileName": "labels/CustomLabels.labels",
+     "type": "CustomLabels",
+     "namespacePrefix": ""
+    }
+   ]
+  },
+  "CustomMetadata": {
+   "result": [
+    {
+     "fullName": "Lc_Conf.One",
+     "fileName": "customMetadata/Lc_Conf.One.md",
+     "type": "CustomMetadata",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "CustomPermission": {
+   "result": [
+    {
+     "fullName": "Lc_Perm",
+     "fileName": "customPermissions/Lc_Perm.customPermission",
+     "type": "CustomPermission",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "CustomTab": {
+   "result": [
+    {
+     "fullName": "Lc_Thing__c",
+     "fileName": "tabs/Lc_Thing__c.tab",
+     "type": "CustomTab",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "Flow": {
+   "result": [
+    {
+     "fullName": "Lc_Flow",
+     "fileName": "flows/Lc_Flow.flow",
+     "type": "Flow",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "GlobalValueSet": {
+   "result": [
+    {
+     "fullName": "Lc_Gvs",
+     "fileName": "globalValueSets/Lc_Gvs.globalValueSet",
+     "type": "GlobalValueSet",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "Group": {
+   "result": [
+    {
+     "fullName": "Lc_Group",
+     "fileName": "groups/Lc_Group.group",
+     "type": "Group"
+    }
+   ]
+  },
+  "Layout": {
+   "result": [
+    {
+     "fullName": "Lc_Thing__c-Lc %2850%25%29 R%26D Layout",
+     "fileName": "layouts/Lc_Thing__c-Lc %2850%25%29 R%26D Layout.layout",
+     "type": "Layout",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Priv__c-Lc Priv Layout",
+     "fileName": "layouts/Lc_Priv__c-Lc Priv Layout.layout",
+     "type": "Layout",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Conf__mdt-Lc Conf Layout",
+     "fileName": "layouts/Lc_Conf__mdt-Lc Conf Layout.layout",
+     "type": "Layout",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Thing__c-Lc Other Layout",
+     "fileName": "layouts/Lc_Thing__c-Lc Other Layout.layout",
+     "type": "Layout",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Thing__c-Lc Thing Layout",
+     "fileName": "layouts/Lc_Thing__c-Lc Thing Layout.layout",
+     "type": "Layout",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_Thing__c-Lc Both 100%25 Layout",
+     "fileName": "layouts/Lc_Thing__c-Lc Both 100%25 Layout.layout",
+     "type": "Layout",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "LightningComponentBundle": {
+   "result": [
+    {
+     "fullName": "lcHello",
+     "fileName": "lwc/lcHello",
+     "type": "LightningComponentBundle",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "PermissionSet": {
+   "result": [
+    {
+     "fullName": "Lc_PS2",
+     "fileName": "permissionsets/Lc_PS2.permissionset",
+     "type": "PermissionSet",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "Lc_PS",
+     "fileName": "permissionsets/Lc_PS.permissionset",
+     "type": "PermissionSet",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "PermissionSetGroup": {
+   "result": [
+    {
+     "fullName": "Lc_PSG",
+     "fileName": "permissionsetgroups/Lc_PSG.permissionsetgroup",
+     "type": "PermissionSetGroup",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "StaticResource": {
+   "result": [
+    {
+     "fullName": "LcZip",
+     "fileName": "staticresources/LcZip.resource",
+     "type": "StaticResource",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "LcRes",
+     "fileName": "staticresources/LcRes.resource",
+     "type": "StaticResource",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "CleanDataService": {
+   "result": [
+    {
+     "fullName": "DataCloudGeoLocation",
+     "fileName": "cleanDataServices/DataCloudGeoLocation.cleanDataService",
+     "type": "CleanDataService",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "MatchingRule": {
+   "result": [
+    {
+     "fullName": "Account.Standard_Account_Match_Rule_v1_0",
+     "fileName": "matchingRules/Account.matchingRule",
+     "type": "MatchingRule",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "MatchingRules": {
+   "result": [
+    {
+     "fullName": "Account",
+     "fileName": "matchingRules/Account.matchingRule",
+     "type": "MatchingRules",
+     "namespacePrefix": ""
+    }
+   ]
+  },
+  "Profile": {
+   "result": [
+    {
+     "fullName": "Minimum Access - Salesforce",
+     "fileName": "profiles/Minimum Access - Salesforce.profile",
+     "type": "Profile"
+    },
+    {
+     "fullName": "Lc Rights",
+     "fileName": "profiles/Lc Rights.profile",
+     "type": "Profile"
+    },
+    {
+     "fullName": "Lc Shared Profile",
+     "fileName": "profiles/Lc Shared Profile.profile",
+     "type": "Profile"
+    }
+   ]
+  },
+  "ReportFolder": {
+   "result": [
+    {
+     "fullName": "LcFolder",
+     "fileName": "reports/LcFolder",
+     "type": "ReportFolder",
+     "namespacePrefix": "acme"
+    },
+    {
+     "fullName": "unfiled$public",
+     "fileName": "unfiled$public",
+     "type": "ReportFolder",
+     "namespacePrefix": ""
+    }
+   ]
+  },
+  "Report:unfiled$public": {
+   "result": []
+  },
+  "Report:LcFolder": {
+   "result": [
+    {
+     "fullName": "LcFolder/Lc_Report",
+     "fileName": "reports/LcFolder/Lc_Report.report",
+     "type": "Report",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "EmailFolder": {
+   "result": [
+    {
+     "fullName": "unfiled$public",
+     "fileName": "unfiled$public",
+     "type": "EmailFolder",
+     "namespacePrefix": ""
+    },
+    {
+     "fullName": "LcMail",
+     "fileName": "email/LcMail",
+     "type": "EmailFolder",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "EmailTemplateFolder": {
+   "result": [
+    {
+     "fullName": "unfiled$public",
+     "fileName": "unfiled$public",
+     "type": "EmailTemplateFolder",
+     "namespacePrefix": ""
+    }
+   ]
+  },
+  "EmailTemplate:unfiled$public": {
+   "result": []
+  },
+  "EmailTemplate:LcMail": {
+   "result": [
+    {
+     "fullName": "LcMail/Lc_Mail",
+     "fileName": "email/LcMail/Lc_Mail.email",
+     "type": "EmailTemplate",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "DocumentFolder": {
+   "result": [
+    {
+     "fullName": "LcDocs",
+     "fileName": "documents/LcDocs",
+     "type": "DocumentFolder",
+     "namespacePrefix": "acme"
+    }
+   ]
+  },
+  "Document:unfiled$public": {
+   "result": []
+  },
+  "Document:LcDocs": {
+   "result": [
+    {
+     "fullName": "LcDocs/Lc_Doc.txt",
+     "fileName": "documents/LcDocs/Lc_Doc.txt",
+     "type": "Document",
+     "namespacePrefix": "acme"
+    }
+   ]
+  }
+ },
+ "reads": {
+  "Profile:Minimum Access - Salesforce": {
+   "fullName": "Minimum Access - Salesforce",
+   "applicationVisibilities": [
+    {
+     "application": "acme__Force_com",
+     "default": false,
+     "visible": false
+    },
+    {
+     "application": "acme__Lc_App",
+     "default": false,
+     "visible": false
+    },
+    {
+     "application": "standard__AllTabSet",
+     "default": true,
+     "visible": false
+    },
+    {
+     "application": "standard__AppLauncher",
+     "default": false,
+     "visible": false
+    },
+    {
+     "application": "standard__Approvals",
+     "default": false,
+     "visible": false
+    },
+    {
+     "application": "standard__Chatter",
+     "default": false,
+     "visible": true
+    },
+    {
+     "application": "standard__LightningSalesConsole",
+     "default": false,
+     "visible": true
+    },
+    {
+     "application": "standard__LightningService",
+     "default": false,
+     "visible": true
+    }
+   ],
+   "classAccesses": [
+    {
+     "apexClass": "acme__ChangePasswordController",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__ChangePasswordControllerTest",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__CommunitiesLandingController",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__CommunitiesLandingControllerTest",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__CommunitiesLoginController",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__LcCalc",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__LcCase",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__LcLines",
+     "enabled": false
+    }
+   ],
+   "custom": false,
+   "fieldPermissions": [
+    {
+     "editable": false,
+     "field": "Account.AccountNumber",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.AccountSource",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.AnnualRevenue",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.BillingAddress",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.DandbCompanyId",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.acme__Lc_OnlyA__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.acme__Lc_Shared__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Conf__mdt.acme__Lc_Val__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Thing__c.acme__Lc_Account__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Thing__c.acme__Lc_Date__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Thing__c.acme__Lc_Number__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Thing__c.acme__Lc_Pick__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Thing__c.acme__Lc_Text__c",
+     "readable": false
+    }
+   ],
+   "flowAccesses": [
+    {
+     "enabled": false,
+     "flow": "acme__Lc_Flow"
+    },
+    {
+     "enabled": false,
+     "flow": "acme__sfdc_default_ReportExport_Protection_Flow"
+    }
+   ],
+   "layoutAssignments": [
+    {
+     "layout": "AccountBrand-acme__Account Brand Layout"
+    },
+    {
+     "layout": "Address-acme__Address Layout"
+    },
+    {
+     "layout": "AlternativePaymentMethod-acme__Alternative Payment Method Layout"
+    },
+    {
+     "layout": "AssetAction-acme__Asset Action Layout"
+    },
+    {
+     "layout": "AssetActionSource-acme__Asset Action Source Layout"
+    },
+    {
+     "layout": "acme__Lc_Conf__mdt-acme__Lc Conf Layout"
+    },
+    {
+     "layout": "acme__Lc_Priv__c-acme__Lc Priv Layout"
+    },
+    {
+     "layout": "acme__Lc_Thing__c-acme__Lc Both 100%25 Layout"
+    },
+    {
+     "layout": "acme__Lc_Thing__c-acme__Lc Both 100%25 Layout",
+     "recordType": "acme__Lc_Thing__c.acme__Lc_Main"
+    }
+   ],
+   "pageAccesses": [
+    {
+     "apexPage": "acme__AnswersHome",
+     "enabled": false
+    },
+    {
+     "apexPage": "acme__BandwidthExceeded",
+     "enabled": false
+    },
+    {
+     "apexPage": "acme__ChangePassword",
+     "enabled": false
+    },
+    {
+     "apexPage": "acme__CommunitiesLanding",
+     "enabled": false
+    },
+    {
+     "apexPage": "acme__CommunitiesLogin",
+     "enabled": false
+    }
+   ],
+   "recordTypeVisibilities": [
+    {
+     "default": false,
+     "recordType": "acme__Lc_Thing__c.acme__Lc_Main",
+     "visible": false
+    }
+   ],
+   "tabVisibilities": [
+    {
+     "tab": "acme__Lc_Thing__c",
+     "visibility": "Hidden"
+    },
+    {
+     "tab": "standard-Account",
+     "visibility": "Hidden"
+    },
+    {
+     "tab": "standard-AccountBrand",
+     "visibility": "Hidden"
+    },
+    {
+     "tab": "standard-Advisements",
+     "visibility": "Hidden"
+    },
+    {
+     "tab": "standard-AlternativePaymentMethod",
+     "visibility": "Hidden"
+    },
+    {
+     "tab": "standard-AppLauncher",
+     "visibility": "Hidden"
+    }
+   ],
+   "userLicense": "Salesforce",
+   "userPermissions": [
+    {
+     "enabled": true,
+     "name": "ActivitiesAccess"
+    },
+    {
+     "enabled": true,
+     "name": "AllowViewKnowledge"
+    },
+    {
+     "enabled": true,
+     "name": "ChatterInternalUser"
+    },
+    {
+     "enabled": true,
+     "name": "LightningConsoleAllowedForUser"
+    },
+    {
+     "enabled": true,
+     "name": "ViewHelpLink"
+    }
+   ],
+   "categoryGroupVisibilities": [],
+   "customMetadataTypeAccesses": [],
+   "customPermissions": [],
+   "externalDataSourceAccesses": [],
+   "loginIpRanges": [],
+   "objectPermissions": [],
+   "profileActionOverrides": []
+  },
+  "Profile:Lc Rights": {
+   "fullName": "Lc Rights",
+   "applicationVisibilities": [
+    {
+     "application": "acme__Force_com",
+     "default": false,
+     "visible": false
+    },
+    {
+     "application": "acme__Lc_App",
+     "default": false,
+     "visible": true
+    },
+    {
+     "application": "standard__AllTabSet",
+     "default": true,
+     "visible": false
+    },
+    {
+     "application": "standard__AppLauncher",
+     "default": false,
+     "visible": false
+    },
+    {
+     "application": "standard__Approvals",
+     "default": false,
+     "visible": false
+    },
+    {
+     "application": "standard__Chatter",
+     "default": false,
+     "visible": true
+    },
+    {
+     "application": "standard__LightningSalesConsole",
+     "default": false,
+     "visible": true
+    },
+    {
+     "application": "standard__LightningService",
+     "default": false,
+     "visible": true
+    }
+   ],
+   "classAccesses": [
+    {
+     "apexClass": "acme__ChangePasswordController",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__ChangePasswordControllerTest",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__CommunitiesLandingController",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__CommunitiesLandingControllerTest",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__CommunitiesLoginController",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__LcCalc",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__LcCase",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__LcLines",
+     "enabled": false
+    }
+   ],
+   "custom": true,
+   "fieldPermissions": [
+    {
+     "editable": false,
+     "field": "Account.AccountNumber",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.AccountSource",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.AnnualRevenue",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.BillingAddress",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.DandbCompanyId",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.acme__Lc_OnlyA__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.acme__Lc_Shared__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Conf__mdt.acme__Lc_Val__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Thing__c.acme__Lc_Account__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Thing__c.acme__Lc_Date__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Thing__c.acme__Lc_Number__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Thing__c.acme__Lc_Pick__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Thing__c.acme__Lc_Text__c",
+     "readable": false
+    }
+   ],
+   "flowAccesses": [
+    {
+     "enabled": false,
+     "flow": "acme__Lc_Flow"
+    },
+    {
+     "enabled": false,
+     "flow": "acme__sfdc_default_ReportExport_Protection_Flow"
+    }
+   ],
+   "layoutAssignments": [
+    {
+     "layout": "AccountBrand-acme__Account Brand Layout"
+    },
+    {
+     "layout": "Address-acme__Address Layout"
+    },
+    {
+     "layout": "AlternativePaymentMethod-acme__Alternative Payment Method Layout"
+    },
+    {
+     "layout": "AssetAction-acme__Asset Action Layout"
+    },
+    {
+     "layout": "AssetActionSource-acme__Asset Action Source Layout"
+    },
+    {
+     "layout": "acme__Lc_Conf__mdt-acme__Lc Conf Layout"
+    },
+    {
+     "layout": "acme__Lc_Priv__c-acme__Lc Priv Layout"
+    },
+    {
+     "layout": "acme__Lc_Thing__c-acme__Lc Both 100%25 Layout"
+    },
+    {
+     "layout": "acme__Lc_Thing__c-acme__Lc Both 100%25 Layout",
+     "recordType": "acme__Lc_Thing__c.acme__Lc_Main"
+    }
+   ],
+   "loginIpRanges": [
+    {
+     "description": "Office",
+     "endAddress": "10.0.0.9",
+     "startAddress": "10.0.0.1"
+    }
+   ],
+   "objectPermissions": [
+    {
+     "allowCreate": true,
+     "allowDelete": false,
+     "allowEdit": true,
+     "allowRead": true,
+     "modifyAllRecords": false,
+     "object": "acme__Lc_Thing__c",
+     "viewAllFields": "false",
+     "viewAllRecords": false
+    }
+   ],
+   "pageAccesses": [
+    {
+     "apexPage": "acme__AnswersHome",
+     "enabled": false
+    },
+    {
+     "apexPage": "acme__BandwidthExceeded",
+     "enabled": false
+    },
+    {
+     "apexPage": "acme__ChangePassword",
+     "enabled": false
+    },
+    {
+     "apexPage": "acme__CommunitiesLanding",
+     "enabled": false
+    },
+    {
+     "apexPage": "acme__CommunitiesLogin",
+     "enabled": false
+    }
+   ],
+   "recordTypeVisibilities": [
+    {
+     "default": true,
+     "recordType": "acme__Lc_Thing__c.acme__Lc_Main",
+     "visible": true
+    }
+   ],
+   "tabVisibilities": [
+    {
+     "tab": "acme__Lc_Thing__c",
+     "visibility": "DefaultOn"
+    },
+    {
+     "tab": "standard-Account",
+     "visibility": "Hidden"
+    },
+    {
+     "tab": "standard-AccountBrand",
+     "visibility": "Hidden"
+    },
+    {
+     "tab": "standard-Advisements",
+     "visibility": "Hidden"
+    },
+    {
+     "tab": "standard-AlternativePaymentMethod",
+     "visibility": "Hidden"
+    },
+    {
+     "tab": "standard-AppLauncher",
+     "visibility": "Hidden"
+    }
+   ],
+   "userLicense": "Salesforce",
+   "userPermissions": [
+    {
+     "enabled": true,
+     "name": "ActivitiesAccess"
+    },
+    {
+     "enabled": true,
+     "name": "AllowViewKnowledge"
+    },
+    {
+     "enabled": true,
+     "name": "ChatterInternalUser"
+    },
+    {
+     "enabled": true,
+     "name": "LightningConsoleAllowedForUser"
+    },
+    {
+     "enabled": true,
+     "name": "ViewHelpLink"
+    },
+    {
+     "enabled": true,
+     "name": "ViewSetup"
+    }
+   ],
+   "categoryGroupVisibilities": [],
+   "customMetadataTypeAccesses": [],
+   "customPermissions": [],
+   "externalDataSourceAccesses": [],
+   "profileActionOverrides": []
+  },
+  "Profile:Lc Shared Profile": {
+   "fullName": "Lc Shared Profile",
+   "applicationVisibilities": [
+    {
+     "application": "acme__Force_com",
+     "default": false,
+     "visible": false
+    },
+    {
+     "application": "acme__Lc_App",
+     "default": false,
+     "visible": true
+    },
+    {
+     "application": "standard__AllTabSet",
+     "default": true,
+     "visible": false
+    },
+    {
+     "application": "standard__AppLauncher",
+     "default": false,
+     "visible": false
+    },
+    {
+     "application": "standard__Approvals",
+     "default": false,
+     "visible": false
+    },
+    {
+     "application": "standard__Chatter",
+     "default": false,
+     "visible": true
+    },
+    {
+     "application": "standard__LightningSalesConsole",
+     "default": false,
+     "visible": true
+    },
+    {
+     "application": "standard__LightningService",
+     "default": false,
+     "visible": true
+    }
+   ],
+   "classAccesses": [
+    {
+     "apexClass": "acme__ChangePasswordController",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__ChangePasswordControllerTest",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__CommunitiesLandingController",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__CommunitiesLandingControllerTest",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__CommunitiesLoginController",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__LcCalc",
+     "enabled": true
+    },
+    {
+     "apexClass": "acme__LcCase",
+     "enabled": false
+    },
+    {
+     "apexClass": "acme__LcLines",
+     "enabled": false
+    }
+   ],
+   "custom": true,
+   "fieldPermissions": [
+    {
+     "editable": false,
+     "field": "Account.AccountNumber",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.AccountSource",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.AnnualRevenue",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.BillingAddress",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "Account.DandbCompanyId",
+     "readable": false
+    },
+    {
+     "editable": true,
+     "field": "Account.acme__Lc_OnlyA__c",
+     "readable": true
+    },
+    {
+     "editable": true,
+     "field": "Account.acme__Lc_Shared__c",
+     "readable": true
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Conf__mdt.acme__Lc_Val__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Thing__c.acme__Lc_Account__c",
+     "readable": false
+    },
+    {
+     "editable": true,
+     "field": "acme__Lc_Thing__c.acme__Lc_Date__c",
+     "readable": true
+    },
+    {
+     "editable": true,
+     "field": "acme__Lc_Thing__c.acme__Lc_Number__c",
+     "readable": true
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Thing__c.acme__Lc_Pick__c",
+     "readable": false
+    },
+    {
+     "editable": false,
+     "field": "acme__Lc_Thing__c.acme__Lc_Text__c",
+     "readable": false
+    }
+   ],
+   "flowAccesses": [
+    {
+     "enabled": false,
+     "flow": "acme__Lc_Flow"
+    },
+    {
+     "enabled": false,
+     "flow": "acme__sfdc_default_ReportExport_Protection_Flow"
+    }
+   ],
+   "layoutAssignments": [
+    {
+     "layout": "AccountBrand-acme__Account Brand Layout"
+    },
+    {
+     "layout": "Address-acme__Address Layout"
+    },
+    {
+     "layout": "AlternativePaymentMethod-acme__Alternative Payment Method Layout"
+    },
+    {
+     "layout": "AssetAction-acme__Asset Action Layout"
+    },
+    {
+     "layout": "AssetActionSource-acme__Asset Action Source Layout"
+    },
+    {
+     "layout": "acme__Lc_Conf__mdt-acme__Lc Conf Layout"
+    },
+    {
+     "layout": "acme__Lc_Priv__c-acme__Lc Priv Layout"
+    },
+    {
+     "layout": "acme__Lc_Thing__c-acme__Lc Both 100%25 Layout",
+     "recordType": "acme__Lc_Thing__c.acme__Lc_Main"
+    },
+    {
+     "layout": "acme__Lc_Thing__c-acme__Lc Thing Layout"
+    }
+   ],
+   "objectPermissions": [
+    {
+     "allowCreate": true,
+     "allowDelete": false,
+     "allowEdit": true,
+     "allowRead": true,
+     "modifyAllRecords": false,
+     "object": "acme__Lc_Thing__c",
+     "viewAllFields": "false",
+     "viewAllRecords": false
+    }
+   ],
+   "pageAccesses": [
+    {
+     "apexPage": "acme__AnswersHome",
+     "enabled": false
+    },
+    {
+     "apexPage": "acme__BandwidthExceeded",
+     "enabled": false
+    },
+    {
+     "apexPage": "acme__ChangePassword",
+     "enabled": false
+    },
+    {
+     "apexPage": "acme__CommunitiesLanding",
+     "enabled": false
+    },
+    {
+     "apexPage": "acme__CommunitiesLogin",
+     "enabled": false
+    }
+   ],
+   "recordTypeVisibilities": [
+    {
+     "default": false,
+     "recordType": "acme__Lc_Thing__c.acme__Lc_Main",
+     "visible": false
+    }
+   ],
+   "tabVisibilities": [
+    {
+     "tab": "acme__Lc_Thing__c",
+     "visibility": "DefaultOn"
+    },
+    {
+     "tab": "standard-Account",
+     "visibility": "Hidden"
+    },
+    {
+     "tab": "standard-AccountBrand",
+     "visibility": "Hidden"
+    },
+    {
+     "tab": "standard-Advisements",
+     "visibility": "Hidden"
+    },
+    {
+     "tab": "standard-AlternativePaymentMethod",
+     "visibility": "Hidden"
+    },
+    {
+     "tab": "standard-AppLauncher",
+     "visibility": "Hidden"
+    }
+   ],
+   "userLicense": "Salesforce",
+   "userPermissions": [
+    {
+     "enabled": true,
+     "name": "ActivitiesAccess"
+    },
+    {
+     "enabled": true,
+     "name": "AllowViewKnowledge"
+    },
+    {
+     "enabled": true,
+     "name": "ChatterInternalUser"
+    },
+    {
+     "enabled": true,
+     "name": "LightningConsoleAllowedForUser"
+    },
+    {
+     "enabled": true,
+     "name": "ViewHelpLink"
+    }
+   ],
+   "categoryGroupVisibilities": [],
+   "customMetadataTypeAccesses": [],
+   "customPermissions": [],
+   "externalDataSourceAccesses": [],
+   "loginIpRanges": [],
+   "profileActionOverrides": []
+  },
+  "PermissionSet:acme__Lc_PS2": {
+   "fullName": "acme__Lc_PS2",
+   "hasActivationRequired": false,
+   "label": "Lc PS2",
+   "objectPermissions": [
+    {
+     "allowCreate": true,
+     "allowDelete": false,
+     "allowEdit": true,
+     "allowRead": true,
+     "modifyAllRecords": false,
+     "object": "acme__Lc_Thing__c",
+     "viewAllFields": "false",
+     "viewAllRecords": false
+    }
+   ],
+   "recordTypeVisibilities": [
+    {
+     "recordType": "acme__Lc_Thing__c.acme__Lc_Main",
+     "visible": true
+    }
+   ],
+   "tabSettings": [
+    {
+     "tab": "acme__Lc_Thing__c",
+     "visibility": "Visible"
+    }
+   ],
+   "applicationVisibilities": [],
+   "classAccesses": [],
+   "customMetadataTypeAccesses": [],
+   "customPermissions": [],
+   "externalDataSourceAccesses": [],
+   "fieldPermissions": [],
+   "flowAccesses": [],
+   "pageAccesses": [],
+   "userPermissions": []
+  },
+  "PermissionSet:acme__Lc_PS": {
+   "fullName": "acme__Lc_PS",
+   "fieldPermissions": [
+    {
+     "editable": false,
+     "field": "Account.acme__Lc_OnlyA__c",
+     "readable": true
+    },
+    {
+     "editable": true,
+     "field": "acme__Lc_Thing__c.acme__Lc_Text__c",
+     "readable": true
+    }
+   ],
+   "hasActivationRequired": false,
+   "label": "Lc PS",
+   "objectPermissions": [
+    {
+     "allowCreate": false,
+     "allowDelete": false,
+     "allowEdit": true,
+     "allowRead": true,
+     "modifyAllRecords": false,
+     "object": "acme__Lc_Thing__c",
+     "viewAllFields": "false",
+     "viewAllRecords": false
+    }
+   ],
+   "applicationVisibilities": [],
+   "classAccesses": [],
+   "customMetadataTypeAccesses": [],
+   "customPermissions": [],
+   "externalDataSourceAccesses": [],
+   "flowAccesses": [],
+   "pageAccesses": [],
+   "recordTypeVisibilities": [],
+   "tabSettings": [],
+   "userPermissions": []
+  },
+  "PermissionSet:acme__Lc_PSB": null
+ },
+ "messages": [
+  {
+   "fileName": "unpackaged/package.xml",
+   "problem": "Entity of type 'FieldSet' named 'Lc_Thing__c.Lc_Set' cannot be found"
+  },
+  {
+   "fileName": "unpackaged/package.xml",
+   "problem": "Entity of type 'ListView' named 'DelegatedAccount.My_External_Managed_Accounts' cannot be found"
+  },
+  {
+   "fileName": "unpackaged/package.xml",
+   "problem": "Entity of type 'ListView' named 'DelegatedAccount.All_External_Managed_Accounts' cannot be found"
+  },
+  {
+   "fileName": "unpackaged/package.xml",
+   "problem": "Entity of type 'ListView' named 'Customer.All_Customers' cannot be found"
+  },
+  {
+   "fileName": "unpackaged/package.xml",
+   "problem": "Entity of type 'ApexClass' named 'LCCASE' cannot be found"
+  },
+  {
+   "fileName": "unpackaged/package.xml",
+   "problem": "Entity of type 'ApexClass' named 'LcOnlyB' cannot be found"
+  },
+  {
+   "fileName": "unpackaged/package.xml",
+   "problem": "Entity of type 'CustomLabel' named 'Lc_Extra' cannot be found"
+  }
+ ],
+ "silent": [
+  "MatchingRule:Account.Standard_Account_Match_Rule_v1_0",
+  "Report:unfiled$public",
+  "EmailTemplate:unfiled$public"
+ ],
+ "files": {
+  "applications/Lc_App.app": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CustomApplication xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <defaultLandingTab>standard-home</defaultLandingTab>\n    <formFactors>Large</formFactors>\n    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>\n    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>\n    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>\n    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>\n    <label>Lc App</label>\n    <navType>Standard</navType>\n    <tabs>standard-home</tabs>\n    <tabs>Lc_Thing__c</tabs>\n    <uiType>Lightning</uiType>\n</CustomApplication>\n",
+  "aura/LcAura/LcAura.cmp": "<aura:component>\n    <p>Lc Aura</p>\n</aura:component>",
+  "aura/LcAura/LcAura.cmp-meta.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<AuraDefinitionBundle xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <apiVersion>66.0</apiVersion>\n    <description>Lc Aura</description>\n</AuraDefinitionBundle>\n",
+  "aura/LcAura/LcAura.css": ".THIS p {\n    color: red;\n}",
+  "classes/LcCalc.cls": "public with sharing class LcCalc {\n    public static Integer twice(Integer n) {\n        return n * 2;\n    }\n}",
+  "classes/LcCalc.cls-meta.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ApexClass xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <apiVersion>66.0</apiVersion>\n    <status>Active</status>\n</ApexClass>\n",
+  "classes/LcCase.cls": "public class LcCase { }",
+  "classes/LcCase.cls-meta.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ApexClass xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <apiVersion>66.0</apiVersion>\n    <status>Active</status>\n</ApexClass>\n",
+  "classes/LcLines.cls": "public with sharing class LcLines {\n    public static String hi() {\n        return 'hi';\n    }\n}",
+  "classes/LcLines.cls-meta.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ApexClass xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <apiVersion>66.0</apiVersion>\n    <status>Active</status>\n</ApexClass>\n",
+  "cleanDataServices/DataCloudGeoLocation.cleanDataService": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CleanDataService xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <cleanRules>\n        <bulkEnabled>true</bulkEnabled>\n        <bypassTriggers>false</bypassTriggers>\n        <bypassWorkflow>true</bypassWorkflow>\n        <description>Integrates geocodes with the Address field on Address</description>\n        <developerName>Address_Geo_Clean_Rule_for_Address</developerName>\n        <fieldMappings>\n            <SObjectType>Address</SObjectType>\n            <developerName>Address_Geo_Clean_Rule_for_AddressOutputMapping</developerName>\n            <fieldMappingRows>\n                <SObjectType>Address</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>GeoAccuracyNum</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>GeocodeAccuracy</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>Address</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Latitude</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>Latitude</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>Address</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Longitude</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>Longitude</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <masterLabel>AddressGeoOutputMapping</masterLabel>\n        </fieldMappings>\n        <fieldMappings>\n            <SObjectType>DatacloudAddress</SObjectType>\n            <developerName>Geocodes for the Address field of AddressInputMapping</developerName>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Street</dataServiceField>\n                    <dataServiceObjectName>Address</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>AddressLine1</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>City</dataServiceField>\n                    <dataServiceObjectName>Address</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>City</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>PostalCode</dataServiceField>\n                    <dataServiceObjectName>Address</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>PostalCode</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>State</dataServiceField>\n                    <dataServiceObjectName>Address</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>State</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Country</dataServiceField>\n                    <dataServiceObjectName>Address</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>Country</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <masterLabel>AddressGeoInputMapping</masterLabel>\n        </fieldMappings>\n        <masterLabel>Geocodes for the Address field of Address</masterLabel>\n        <matchRule>DatacloudAddressMatchRule</matchRule>\n        <sourceSobjectType>DatacloudAddress</sourceSobjectType>\n        <status>Active</status>\n        <targetSobjectType>Address</targetSobjectType>\n    </cleanRules>\n    <cleanRules>\n        <bulkEnabled>true</bulkEnabled>\n        <bypassTriggers>true</bypassTriggers>\n        <bypassWorkflow>true</bypassWorkflow>\n        <description>Adds geocodes for Billing Address</description>\n        <developerName>Account_Geo_Clean_Rule_for_Billing_Address</developerName>\n        <fieldMappings>\n            <SObjectType>DatacloudAddress</SObjectType>\n            <developerName>Account_Geo_Clean_Rule_for_Billing_AddressInputMapping</developerName>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>BillingStreet</dataServiceField>\n                    <dataServiceObjectName>Account</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>AddressLine1</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>BillingCity</dataServiceField>\n                    <dataServiceObjectName>Account</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>City</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>BillingPostalCode</dataServiceField>\n                    <dataServiceObjectName>Account</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>PostalCode</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>BillingState</dataServiceField>\n                    <dataServiceObjectName>Account</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>State</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>BillingCountry</dataServiceField>\n                    <dataServiceObjectName>Account</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>Country</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <masterLabel>AccountBillingInputMapping</masterLabel>\n        </fieldMappings>\n        <fieldMappings>\n            <SObjectType>Account</SObjectType>\n            <developerName>Account_Geo_Clean_Rule_for_Billing_AddressOutputMapping</developerName>\n            <fieldMappingRows>\n                <SObjectType>Account</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>GeoAccuracyNum</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>BillingGeocodeAccuracy</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>Account</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Latitude</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>BillingLatitude</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>Account</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Longitude</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>BillingLongitude</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <masterLabel>AccountBillingOutputMapping</masterLabel>\n        </fieldMappings>\n        <masterLabel>Geocodes for Account Billing Address</masterLabel>\n        <matchRule>DatacloudAddressMatchRule</matchRule>\n        <sourceSobjectType>DatacloudAddress</sourceSobjectType>\n        <status>Inactive</status>\n        <targetSobjectType>Account</targetSobjectType>\n    </cleanRules>\n    <cleanRules>\n        <bulkEnabled>true</bulkEnabled>\n        <bypassTriggers>true</bypassTriggers>\n        <bypassWorkflow>true</bypassWorkflow>\n        <description>Adds geocodes for Shipping Address</description>\n        <developerName>Account_Geo_Clean_Rule_for_Shipping_Address</developerName>\n        <fieldMappings>\n            <SObjectType>DatacloudAddress</SObjectType>\n            <developerName>Account_Geo_Clean_Rule_for_Shipping_AddressInputMapping</developerName>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>ShippingStreet</dataServiceField>\n                    <dataServiceObjectName>Account</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>AddressLine1</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>ShippingCity</dataServiceField>\n                    <dataServiceObjectName>Account</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>City</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>ShippingPostalCode</dataServiceField>\n                    <dataServiceObjectName>Account</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>PostalCode</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>ShippingState</dataServiceField>\n                    <dataServiceObjectName>Account</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>State</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>ShippingCountry</dataServiceField>\n                    <dataServiceObjectName>Account</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>Country</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <masterLabel>AccountShippingInputMapping</masterLabel>\n        </fieldMappings>\n        <fieldMappings>\n            <SObjectType>Account</SObjectType>\n            <developerName>Account_Geo_Clean_Rule_for_Shipping_AddressOutputMapping</developerName>\n            <fieldMappingRows>\n                <SObjectType>Account</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>GeoAccuracyNum</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>ShippingGeocodeAccuracy</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>Account</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Latitude</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>ShippingLatitude</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>Account</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Longitude</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>ShippingLongitude</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <masterLabel>AccountShippingOutputMapping</masterLabel>\n        </fieldMappings>\n        <masterLabel>Geocodes for Account Shipping Address</masterLabel>\n        <matchRule>DatacloudAddressMatchRule</matchRule>\n        <sourceSobjectType>DatacloudAddress</sourceSobjectType>\n        <status>Inactive</status>\n        <targetSobjectType>Account</targetSobjectType>\n    </cleanRules>\n    <cleanRules>\n        <bulkEnabled>true</bulkEnabled>\n        <bypassTriggers>true</bypassTriggers>\n        <bypassWorkflow>true</bypassWorkflow>\n        <description>Adds geocodes for Mailing Address</description>\n        <developerName>Contact_Geo_Clean_Rule_for_Mailing_Address</developerName>\n        <fieldMappings>\n            <SObjectType>DatacloudAddress</SObjectType>\n            <developerName>Contact_Geo_Clean_Rule_for_Mailing_AddressInputMapping</developerName>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>MailingStreet</dataServiceField>\n                    <dataServiceObjectName>Contact</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>AddressLine1</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>MailingCity</dataServiceField>\n                    <dataServiceObjectName>Contact</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>City</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>MailingPostalCode</dataServiceField>\n                    <dataServiceObjectName>Contact</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>PostalCode</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>MailingState</dataServiceField>\n                    <dataServiceObjectName>Contact</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>State</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>MailingCountry</dataServiceField>\n                    <dataServiceObjectName>Contact</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>Country</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <masterLabel>ContactInputMapping</masterLabel>\n        </fieldMappings>\n        <fieldMappings>\n            <SObjectType>Contact</SObjectType>\n            <developerName>Contact_Geo_Clean_Rule_for_Mailing_AddressOutputMapping</developerName>\n            <fieldMappingRows>\n                <SObjectType>Contact</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>GeoAccuracyNum</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>MailingGeocodeAccuracy</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>Contact</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Latitude</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>MailingLatitude</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>Contact</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Longitude</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>MailingLongitude</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <masterLabel>ContactOutputMapping</masterLabel>\n        </fieldMappings>\n        <masterLabel>Geocodes for Contact Mailing Address</masterLabel>\n        <matchRule>DatacloudAddressMatchRule</matchRule>\n        <sourceSobjectType>DatacloudAddress</sourceSobjectType>\n        <status>Inactive</status>\n        <targetSobjectType>Contact</targetSobjectType>\n    </cleanRules>\n    <cleanRules>\n        <bulkEnabled>true</bulkEnabled>\n        <bypassTriggers>true</bypassTriggers>\n        <bypassWorkflow>true</bypassWorkflow>\n        <description>Adds geocodes for Address</description>\n        <developerName>Lead_Geo_Clean_Rule_for_Address</developerName>\n        <fieldMappings>\n            <SObjectType>DatacloudAddress</SObjectType>\n            <developerName>Lead_Geo_Clean_Rule_for_AddressInputMapping</developerName>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Street</dataServiceField>\n                    <dataServiceObjectName>Lead</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>AddressLine1</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>City</dataServiceField>\n                    <dataServiceObjectName>Lead</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>City</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>PostalCode</dataServiceField>\n                    <dataServiceObjectName>Lead</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>PostalCode</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>State</dataServiceField>\n                    <dataServiceObjectName>Lead</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>State</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>DatacloudAddress</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Country</dataServiceField>\n                    <dataServiceObjectName>Lead</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>Country</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <masterLabel>LeadInputMapping</masterLabel>\n        </fieldMappings>\n        <fieldMappings>\n            <SObjectType>Lead</SObjectType>\n            <developerName>Lead_Geo_Clean_Rule_for_AddressOutputMapping</developerName>\n            <fieldMappingRows>\n                <SObjectType>Lead</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>GeoAccuracyNum</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>GeocodeAccuracy</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>Lead</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Latitude</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>Latitude</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <fieldMappingRows>\n                <SObjectType>Lead</SObjectType>\n                <fieldMappingFields>\n                    <dataServiceField>Longitude</dataServiceField>\n                    <dataServiceObjectName>DatacloudAddress</dataServiceObjectName>\n                    <priority>1</priority>\n                </fieldMappingFields>\n                <fieldName>Longitude</fieldName>\n                <mappingOperation>Autofill</mappingOperation>\n            </fieldMappingRows>\n            <masterLabel>LeadOutputMapping</masterLabel>\n        </fieldMappings>\n        <masterLabel>Geocodes for Lead Address</masterLabel>\n        <matchRule>DatacloudAddressMatchRule</matchRule>\n        <sourceSobjectType>DatacloudAddress</sourceSobjectType>\n        <status>Inactive</status>\n        <targetSobjectType>Lead</targetSobjectType>\n    </cleanRules>\n    <description>Data.com Geo</description>\n    <masterLabel>Data.com Geo</masterLabel>\n    <matchEngine>DatacloudAddressMatchEngine</matchEngine>\n</CleanDataService>\n",
+  "customMetadata/Lc_Conf.One.md": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CustomMetadata xmlns=\"http://soap.sforce.com/2006/04/metadata\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\n    <label>One</label>\n    <protected>false</protected>\n    <values>\n        <field>Lc_Val__c</field>\n        <value xsi:type=\"xsd:string\">alpha</value>\n    </values>\n</CustomMetadata>\n",
+  "customPermissions/Lc_Perm.customPermission": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CustomPermission xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <isLicensed>false</isLicensed>\n    <label>Lc Perm</label>\n</CustomPermission>\n",
+  "documents/LcDocs-meta.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<DocumentFolder xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <accessType>Public</accessType>\n    <name>LcDocs</name>\n    <publicFolderAccess>ReadWrite</publicFolderAccess>\n</DocumentFolder>\n",
+  "documents/LcDocs/Lc_Doc.txt": "A document\n",
+  "documents/LcDocs/Lc_Doc.txt-meta.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Document xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <internalUseOnly>false</internalUseOnly>\n    <name>Lc Doc</name>\n    <public>false</public>\n</Document>\n",
+  "email/LcMail-meta.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<EmailFolder xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <accessType>Public</accessType>\n    <name>LcMail</name>\n    <publicFolderAccess>ReadWrite</publicFolderAccess>\n</EmailFolder>\n",
+  "email/LcMail/Lc_Mail.email": "Hello one",
+  "email/LcMail/Lc_Mail.email-meta.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<EmailTemplate xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <available>true</available>\n    <encodingKey>UTF-8</encodingKey>\n    <name>Lc Mail</name>\n    <style>none</style>\n    <subject>Hi</subject>\n    <type>text</type>\n    <uiType>Aloha</uiType>\n</EmailTemplate>\n",
+  "flows/Lc_Flow.flow": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Flow xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <apiVersion>66.0</apiVersion>\n    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>\n    <assignments>\n        <name>Set_It</name>\n        <label>Set It</label>\n        <locationX>50</locationX>\n        <locationY>50</locationY>\n        <assignmentItems>\n            <assignToReference>out</assignToReference>\n            <operator>Assign</operator>\n            <value>\n                <stringValue>x</stringValue>\n            </value>\n        </assignmentItems>\n    </assignments>\n    <environments>Default</environments>\n    <interviewLabel>Lc Flow</interviewLabel>\n    <label>Lc Flow</label>\n    <processType>AutoLaunchedFlow</processType>\n    <start>\n        <locationX>0</locationX>\n        <locationY>0</locationY>\n        <connector>\n            <targetReference>Set_It</targetReference>\n        </connector>\n    </start>\n    <status>Active</status>\n    <variables>\n        <name>out</name>\n        <dataType>String</dataType>\n        <isCollection>false</isCollection>\n        <isInput>false</isInput>\n        <isOutput>true</isOutput>\n    </variables>\n</Flow>\n",
+  "globalValueSets/Lc_Gvs.globalValueSet": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<GlobalValueSet xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <customValue>\n        <fullName>One</fullName>\n        <default>false</default>\n        <label>One</label>\n    </customValue>\n    <masterLabel>Lc Gvs</masterLabel>\n    <sorted>false</sorted>\n</GlobalValueSet>\n",
+  "groups/Lc_Group.group": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Group xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <doesIncludeBosses>false</doesIncludeBosses>\n    <name>Lc Group</name>\n</Group>\n",
+  "labels/CustomLabels.labels": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CustomLabels xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <labels>\n        <fullName>Lc_Entity</fullName>\n        <language>en_US</language>\n        <protected>false</protected>\n        <shortDescription>Lc_Entity</shortDescription>\n        <value>a &amp;lt; b</value>\n    </labels>\n    <labels>\n        <fullName>Lc_Lines</fullName>\n        <language>en_US</language>\n        <protected>false</protected>\n        <shortDescription>Lc_Lines</shortDescription>\n        <value>one\ntwo</value>\n    </labels>\n    <labels>\n        <fullName>Lc_Long</fullName>\n        <language>en_US</language>\n        <protected>false</protected>\n        <shortDescription>Lc_Long</shortDescription>\n        <value>0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789 first</value>\n    </labels>\n    <labels>\n        <fullName>Lc_Num</fullName>\n        <language>en_US</language>\n        <protected>false</protected>\n        <shortDescription>Lc_Num</shortDescription>\n        <value>1.0</value>\n    </labels>\n    <labels>\n        <fullName>Lc_One</fullName>\n        <language>en_US</language>\n        <protected>false</protected>\n        <shortDescription>Lc_One</shortDescription>\n        <value>One</value>\n    </labels>\n    <labels>\n        <fullName>Lc_Space</fullName>\n        <language>en_US</language>\n        <protected>false</protected>\n        <shortDescription>Lc_Space</shortDescription>\n        <value>a  b</value>\n    </labels>\n    <labels>\n        <fullName>Lc_Three</fullName>\n        <language>en_US</language>\n        <protected>false</protected>\n        <shortDescription>Lc_Three</shortDescription>\n        <value>Three</value>\n    </labels>\n    <labels>\n        <fullName>Lc_Two</fullName>\n        <language>en_US</language>\n        <protected>false</protected>\n        <shortDescription>Lc_Two</shortDescription>\n        <value>Two</value>\n    </labels>\n    <labels>\n        <fullName>Lc_Zero</fullName>\n        <language>en_US</language>\n        <protected>false</protected>\n        <shortDescription>Lc_Zero</shortDescription>\n        <value>007</value>\n    </labels>\n</CustomLabels>\n",
+  "layouts/Lc_Conf__mdt-Lc Conf Layout.layout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Layout xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>true</editHeading>\n        <label>Information</label>\n        <layoutColumns>\n            <layoutItems>\n                <behavior>Required</behavior>\n                <field>MasterLabel</field>\n            </layoutItems>\n            <layoutItems>\n                <behavior>Required</behavior>\n                <field>DeveloperName</field>\n            </layoutItems>\n        </layoutColumns>\n        <layoutColumns>\n            <layoutItems>\n                <behavior>Edit</behavior>\n                <field>IsProtected</field>\n            </layoutItems>\n            <layoutItems>\n                <behavior>Required</behavior>\n                <field>NamespacePrefix</field>\n            </layoutItems>\n        </layoutColumns>\n        <style>TwoColumnsTopToBottom</style>\n    </layoutSections>\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>true</editHeading>\n        <label>System Information</label>\n        <layoutColumns>\n            <layoutItems>\n                <behavior>Readonly</behavior>\n                <field>CreatedById</field>\n            </layoutItems>\n        </layoutColumns>\n        <layoutColumns>\n            <layoutItems>\n                <behavior>Readonly</behavior>\n                <field>LastModifiedById</field>\n            </layoutItems>\n        </layoutColumns>\n        <style>TwoColumnsTopToBottom</style>\n    </layoutSections>\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>false</editHeading>\n        <layoutColumns/>\n        <style>CustomLinks</style>\n    </layoutSections>\n    <showEmailCheckbox>false</showEmailCheckbox>\n    <showHighlightsPanel>false</showHighlightsPanel>\n    <showInteractionLogPanel>false</showInteractionLogPanel>\n    <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>\n    <showSubmitAndAttachButton>false</showSubmitAndAttachButton>\n</Layout>\n",
+  "layouts/Lc_Priv__c-Lc Priv Layout.layout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Layout xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>true</editHeading>\n        <label>Information</label>\n        <layoutColumns>\n            <layoutItems>\n                <behavior>Required</behavior>\n                <field>Name</field>\n            </layoutItems>\n        </layoutColumns>\n        <layoutColumns>\n            <layoutItems>\n                <behavior>Edit</behavior>\n                <field>OwnerId</field>\n            </layoutItems>\n        </layoutColumns>\n        <style>TwoColumnsTopToBottom</style>\n    </layoutSections>\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>true</editHeading>\n        <label>System Information</label>\n        <layoutColumns>\n            <layoutItems>\n                <behavior>Readonly</behavior>\n                <field>CreatedById</field>\n            </layoutItems>\n        </layoutColumns>\n        <layoutColumns>\n            <layoutItems>\n                <behavior>Readonly</behavior>\n                <field>LastModifiedById</field>\n            </layoutItems>\n        </layoutColumns>\n        <style>TwoColumnsTopToBottom</style>\n    </layoutSections>\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>true</editHeading>\n        <layoutColumns/>\n        <layoutColumns/>\n        <layoutColumns/>\n        <style>CustomLinks</style>\n    </layoutSections>\n    <showEmailCheckbox>false</showEmailCheckbox>\n    <showHighlightsPanel>false</showHighlightsPanel>\n    <showInteractionLogPanel>false</showInteractionLogPanel>\n    <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>\n    <showSubmitAndAttachButton>false</showSubmitAndAttachButton>\n</Layout>\n",
+  "layouts/Lc_Thing__c-Lc %2850%25%29 R%26D Layout.layout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Layout xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>true</editHeading>\n        <label>Information</label>\n        <layoutColumns>\n            <layoutItems>\n                <behavior>Required</behavior>\n                <field>Name</field>\n            </layoutItems>\n        </layoutColumns>\n        <layoutColumns/>\n        <style>TwoColumnsTopToBottom</style>\n    </layoutSections>\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>false</editHeading>\n        <layoutColumns/>\n        <style>CustomLinks</style>\n    </layoutSections>\n    <showEmailCheckbox>false</showEmailCheckbox>\n    <showHighlightsPanel>false</showHighlightsPanel>\n    <showInteractionLogPanel>false</showInteractionLogPanel>\n    <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>\n    <showSubmitAndAttachButton>false</showSubmitAndAttachButton>\n</Layout>\n",
+  "layouts/Lc_Thing__c-Lc Both 100%25 Layout.layout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Layout xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>true</editHeading>\n        <label>Information</label>\n        <layoutColumns>\n            <layoutItems>\n                <behavior>Required</behavior>\n                <field>Name</field>\n            </layoutItems>\n        </layoutColumns>\n        <layoutColumns/>\n        <style>TwoColumnsTopToBottom</style>\n    </layoutSections>\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>false</editHeading>\n        <layoutColumns/>\n        <style>CustomLinks</style>\n    </layoutSections>\n    <showEmailCheckbox>false</showEmailCheckbox>\n    <showHighlightsPanel>false</showHighlightsPanel>\n    <showInteractionLogPanel>false</showInteractionLogPanel>\n    <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>\n    <showSubmitAndAttachButton>false</showSubmitAndAttachButton>\n</Layout>\n",
+  "layouts/Lc_Thing__c-Lc Other Layout.layout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Layout xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>true</editHeading>\n        <label>Information</label>\n        <layoutColumns>\n            <layoutItems>\n                <behavior>Required</behavior>\n                <field>Name</field>\n            </layoutItems>\n        </layoutColumns>\n        <layoutColumns/>\n        <style>TwoColumnsTopToBottom</style>\n    </layoutSections>\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>false</editHeading>\n        <layoutColumns/>\n        <style>CustomLinks</style>\n    </layoutSections>\n    <showEmailCheckbox>false</showEmailCheckbox>\n    <showHighlightsPanel>false</showHighlightsPanel>\n    <showInteractionLogPanel>false</showInteractionLogPanel>\n    <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>\n    <showSubmitAndAttachButton>false</showSubmitAndAttachButton>\n</Layout>\n",
+  "layouts/Lc_Thing__c-Lc Thing Layout.layout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Layout xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>true</editHeading>\n        <label>Information</label>\n        <layoutColumns>\n            <layoutItems>\n                <behavior>Required</behavior>\n                <field>Name</field>\n            </layoutItems>\n            <layoutItems>\n                <behavior>Edit</behavior>\n                <field>Lc_Text__c</field>\n            </layoutItems>\n            <layoutItems>\n                <behavior>Edit</behavior>\n                <field>Lc_Number__c</field>\n            </layoutItems>\n        </layoutColumns>\n        <layoutColumns/>\n        <style>TwoColumnsTopToBottom</style>\n    </layoutSections>\n    <layoutSections>\n        <customLabel>false</customLabel>\n        <detailHeading>false</detailHeading>\n        <editHeading>false</editHeading>\n        <layoutColumns/>\n        <style>CustomLinks</style>\n    </layoutSections>\n    <showEmailCheckbox>false</showEmailCheckbox>\n    <showHighlightsPanel>false</showHighlightsPanel>\n    <showInteractionLogPanel>false</showInteractionLogPanel>\n    <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>\n    <showSubmitAndAttachButton>false</showSubmitAndAttachButton>\n</Layout>\n",
+  "lwc/lcHello/lcHello.html": "<template>\n    <p>{greeting}</p>\n</template>",
+  "lwc/lcHello/lcHello.js": "import { LightningElement } from 'lwc';\n\nexport default class LcHello extends LightningElement {\n    greeting = 'Hello';\n}",
+  "lwc/lcHello/lcHello.js-meta.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<LightningComponentBundle xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n<apiVersion>66.0</apiVersion>\n<isExposed>true</isExposed>\n<masterLabel>Lc Hello</masterLabel>\n<targets>\n<target>lightning__AppPage</target></targets>\n</LightningComponentBundle>",
+  "matchingRules/Account.matchingRule": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MatchingRules xmlns=\"http://soap.sforce.com/2006/04/metadata\"/>\n\n",
+  "objects/Account.object": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CustomObject xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <actionOverrides>\n        <actionName>CallHighlightAction</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CallHighlightAction</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CallHighlightAction</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Edit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Edit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Edit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>EmailHighlightAction</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>EmailHighlightAction</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>EmailHighlightAction</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>EnableCustomerPortalUser</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>EnableCustomerPortalUser</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>EnableCustomerPortalUser</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>ListClean</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>ListClean</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>ListClean</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>New</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>New</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>New</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>RequestUpdate</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>RequestUpdate</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>RequestUpdate</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>ResumeBilling</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>ResumeBilling</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>ResumeBilling</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SmsHighlightAction</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SmsHighlightAction</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SmsHighlightAction</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SuspendBilling</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SuspendBilling</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SuspendBilling</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>ViewCustomerPortalUser</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>ViewCustomerPortalUser</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>ViewCustomerPortalUser</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>WebsiteHighlightAction</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>WebsiteHighlightAction</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>WebsiteHighlightAction</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>\n    <enableFeeds>true</enableFeeds>\n    <enableHistory>false</enableHistory>\n    <externalSharingModel>Private</externalSharingModel>\n    <fields>\n        <fullName>AccountNumber</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>AccountSource</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n        <type>Picklist</type>\n    </fields>\n    <fields>\n        <fullName>AnnualRevenue</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>BillingAddress</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>ChannelProgramLevelName</fullName>\n    </fields>\n    <fields>\n        <fullName>ChannelProgramName</fullName>\n    </fields>\n    <fields>\n        <fullName>DandbCompanyId</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n        <type>Lookup</type>\n    </fields>\n    <fields>\n        <fullName>Description</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>DunsNumber</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>Fax</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>Industry</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n        <type>Picklist</type>\n    </fields>\n    <fields>\n        <fullName>IsCustomerPortal</fullName>\n    </fields>\n    <fields>\n        <fullName>IsPartner</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>Jigsaw</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>Lc_OnlyA__c</fullName>\n        <externalId>false</externalId>\n        <label>Only A</label>\n        <length>40</length>\n        <required>false</required>\n        <trackFeedHistory>false</trackFeedHistory>\n        <type>Text</type>\n        <unique>false</unique>\n    </fields>\n    <fields>\n        <fullName>Lc_Shared__c</fullName>\n        <externalId>false</externalId>\n        <label>Tier</label>\n        <length>40</length>\n        <required>false</required>\n        <trackFeedHistory>false</trackFeedHistory>\n        <type>Text</type>\n        <unique>false</unique>\n    </fields>\n    <fields>\n        <fullName>NaicsCode</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>NaicsDesc</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>Name</fullName>\n        <trackFeedHistory>true</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>NameLocal</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>NumberOfEmployees</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>OwnerId</fullName>\n        <trackFeedHistory>true</trackFeedHistory>\n        <type>Lookup</type>\n    </fields>\n    <fields>\n        <fullName>Ownership</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n        <type>Picklist</type>\n    </fields>\n    <fields>\n        <fullName>ParentId</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n        <type>Hierarchy</type>\n    </fields>\n    <fields>\n        <fullName>Phone</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>Rating</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n        <type>Picklist</type>\n    </fields>\n    <fields>\n        <fullName>ShippingAddress</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>Sic</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>SicDesc</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>Site</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>TickerSymbol</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>Tier</fullName>\n    </fields>\n    <fields>\n        <fullName>Tradestyle</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>Type</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n        <type>Picklist</type>\n    </fields>\n    <fields>\n        <fullName>Website</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <fields>\n        <fullName>YearStarted</fullName>\n        <trackFeedHistory>false</trackFeedHistory>\n    </fields>\n    <searchLayouts>\n        <customTabListAdditionalFields>ACCOUNT.NAME</customTabListAdditionalFields>\n        <customTabListAdditionalFields>ACCOUNT.ADDRESS1_CITY</customTabListAdditionalFields>\n        <customTabListAdditionalFields>ACCOUNT.PHONE1</customTabListAdditionalFields>\n        <lookupDialogsAdditionalFields>ACCOUNT.NAME</lookupDialogsAdditionalFields>\n        <lookupDialogsAdditionalFields>ACCOUNT.SITE</lookupDialogsAdditionalFields>\n        <lookupDialogsAdditionalFields>CORE.USERS.ALIAS</lookupDialogsAdditionalFields>\n        <lookupDialogsAdditionalFields>ACCOUNT.TYPE</lookupDialogsAdditionalFields>\n        <lookupPhoneDialogsAdditionalFields>ACCOUNT.NAME</lookupPhoneDialogsAdditionalFields>\n        <lookupPhoneDialogsAdditionalFields>ACCOUNT.SITE</lookupPhoneDialogsAdditionalFields>\n        <lookupPhoneDialogsAdditionalFields>CORE.USERS.ALIAS</lookupPhoneDialogsAdditionalFields>\n        <lookupPhoneDialogsAdditionalFields>ACCOUNT.TYPE</lookupPhoneDialogsAdditionalFields>\n        <lookupPhoneDialogsAdditionalFields>ACCOUNT.PHONE1</lookupPhoneDialogsAdditionalFields>\n        <lookupPhoneDialogsAdditionalFields>ACCOUNT.PHONE2</lookupPhoneDialogsAdditionalFields>\n        <searchResultsAdditionalFields>ACCOUNT.NAME</searchResultsAdditionalFields>\n        <searchResultsAdditionalFields>ACCOUNT.SITE</searchResultsAdditionalFields>\n        <searchResultsAdditionalFields>ACCOUNT.PHONE1</searchResultsAdditionalFields>\n        <searchResultsAdditionalFields>CORE.USERS.ALIAS</searchResultsAdditionalFields>\n    </searchLayouts>\n    <sharingModel>ReadWrite</sharingModel>\n    <webLinks>\n        <fullName>Billing</fullName>\n        <availability>online</availability>\n        <displayType>link</displayType>\n        <encodingKey>UTF-8</encodingKey>\n        <hasMenubar>true</hasMenubar>\n        <hasScrollbars>true</hasScrollbars>\n        <hasToolbar>true</hasToolbar>\n        <height>600</height>\n        <isResizable>true</isResizable>\n        <linkType>url</linkType>\n        <masterLabel>Billing</masterLabel>\n        <openType>newWindow</openType>\n        <position>none</position>\n        <protected>false</protected>\n        <showsLocation>true</showsLocation>\n        <showsStatus>true</showsStatus>\n        <url>http://www.genwatt.com/genwatt/billing.htm?actname={!Account_Name}</url>\n    </webLinks>\n</CustomObject>\n",
+  "objects/Customer.object": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CustomObject xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Clone</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Clone</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Clone</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Edit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Edit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Edit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>New</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>New</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>New</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>\n    <enableFeeds>false</enableFeeds>\n    <externalSharingModel>Private</externalSharingModel>\n    <fields>\n        <fullName>CustomerStatusType</fullName>\n    </fields>\n    <fields>\n        <fullName>Name</fullName>\n    </fields>\n    <fields>\n        <fullName>OwnerId</fullName>\n        <type>Lookup</type>\n    </fields>\n    <fields>\n        <fullName>PartyId</fullName>\n        <type>Lookup</type>\n    </fields>\n    <fields>\n        <fullName>TotalLifeTimeValue</fullName>\n    </fields>\n    <searchLayouts>\n        <customTabListAdditionalFields>TotalLifeTimeValue</customTabListAdditionalFields>\n        <searchResultsAdditionalFields>TotalLifeTimeValue</searchResultsAdditionalFields>\n    </searchLayouts>\n    <sharingModel>Private</sharingModel>\n</CustomObject>\n",
+  "objects/DelegatedAccount.object": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CustomObject xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Clone</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Clone</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Clone</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>\n    <enableFeeds>false</enableFeeds>\n    <externalSharingModel>Private</externalSharingModel>\n    <fields>\n        <fullName>ManagedById</fullName>\n        <trackHistory>false</trackHistory>\n        <type>Lookup</type>\n    </fields>\n    <fields>\n        <fullName>Name</fullName>\n        <trackHistory>false</trackHistory>\n    </fields>\n    <fields>\n        <fullName>OwnerId</fullName>\n        <trackHistory>false</trackHistory>\n        <type>Lookup</type>\n    </fields>\n    <fields>\n        <fullName>TargetId</fullName>\n        <trackHistory>false</trackHistory>\n        <type>Lookup</type>\n    </fields>\n    <searchLayouts>\n        <customTabListAdditionalFields>ManagedBy</customTabListAdditionalFields>\n        <customTabListAdditionalFields>Target</customTabListAdditionalFields>\n        <customTabListAdditionalFields>LastModifiedDate</customTabListAdditionalFields>\n        <lookupDialogsAdditionalFields>ManagedBy</lookupDialogsAdditionalFields>\n        <lookupDialogsAdditionalFields>Target</lookupDialogsAdditionalFields>\n        <lookupDialogsAdditionalFields>LastModifiedDate</lookupDialogsAdditionalFields>\n        <lookupPhoneDialogsAdditionalFields>ManagedBy</lookupPhoneDialogsAdditionalFields>\n        <lookupPhoneDialogsAdditionalFields>Target</lookupPhoneDialogsAdditionalFields>\n        <lookupPhoneDialogsAdditionalFields>LastModifiedDate</lookupPhoneDialogsAdditionalFields>\n        <searchResultsAdditionalFields>ManagedBy</searchResultsAdditionalFields>\n        <searchResultsAdditionalFields>Target</searchResultsAdditionalFields>\n        <searchResultsAdditionalFields>LastModifiedDate</searchResultsAdditionalFields>\n    </searchLayouts>\n    <sharingModel>Private</sharingModel>\n</CustomObject>\n",
+  "objects/Lc_Conf__mdt.object": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CustomObject xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <fields>\n        <fullName>Lc_Val__c</fullName>\n        <externalId>false</externalId>\n        <fieldManageability>DeveloperControlled</fieldManageability>\n        <label>Lc Val</label>\n        <length>50</length>\n        <required>false</required>\n        <type>Text</type>\n        <unique>false</unique>\n    </fields>\n    <label>Lc Conf</label>\n    <pluralLabel>Lc Confs</pluralLabel>\n    <visibility>Public</visibility>\n</CustomObject>\n",
+  "objects/Lc_Priv__c.object": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CustomObject xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <actionOverrides>\n        <actionName>Accept</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Accept</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Accept</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Clone</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Clone</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Clone</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Edit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Edit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Edit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>New</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>New</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>New</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <allowInChatterGroups>false</allowInChatterGroups>\n    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>\n    <deploymentStatus>Deployed</deploymentStatus>\n    <description>First text</description>\n    <enableActivities>false</enableActivities>\n    <enableBulkApi>true</enableBulkApi>\n    <enableFeeds>false</enableFeeds>\n    <enableHistory>false</enableHistory>\n    <enableLicensing>false</enableLicensing>\n    <enableReports>false</enableReports>\n    <enableSearch>false</enableSearch>\n    <enableSharing>true</enableSharing>\n    <enableStreamingApi>true</enableStreamingApi>\n    <externalSharingModel>Private</externalSharingModel>\n    <label>Lc Priv</label>\n    <nameField>\n        <label>Lc Priv Name</label>\n        <type>Text</type>\n    </nameField>\n    <pluralLabel>Lc Privs</pluralLabel>\n    <searchLayouts/>\n    <sharingModel>Private</sharingModel>\n    <visibility>Public</visibility>\n</CustomObject>\n",
+  "objects/Lc_Thing__c.object": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CustomObject xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <actionOverrides>\n        <actionName>Accept</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Accept</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Accept</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>CancelEdit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Clone</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Clone</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Clone</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Delete</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Edit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Edit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Edit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>List</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>New</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>New</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>New</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>SaveEdit</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>Tab</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <formFactor>Large</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <actionOverrides>\n        <actionName>View</actionName>\n        <formFactor>Small</formFactor>\n        <type>Default</type>\n    </actionOverrides>\n    <allowInChatterGroups>false</allowInChatterGroups>\n    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>\n    <deploymentStatus>Deployed</deploymentStatus>\n    <enableActivities>false</enableActivities>\n    <enableBulkApi>true</enableBulkApi>\n    <enableFeeds>false</enableFeeds>\n    <enableHistory>false</enableHistory>\n    <enableLicensing>false</enableLicensing>\n    <enableReports>true</enableReports>\n    <enableSearch>false</enableSearch>\n    <enableSharing>true</enableSharing>\n    <enableStreamingApi>true</enableStreamingApi>\n    <externalSharingModel>Private</externalSharingModel>\n    <fields>\n        <fullName>Lc_Account__c</fullName>\n        <deleteConstraint>SetNull</deleteConstraint>\n        <label>Lc Account</label>\n        <referenceTo>Account</referenceTo>\n        <relationshipLabel>Lc Things</relationshipLabel>\n        <relationshipName>Lc_Things</relationshipName>\n        <required>false</required>\n        <trackTrending>false</trackTrending>\n        <type>Lookup</type>\n    </fields>\n    <fields>\n        <fullName>Lc_Date__c</fullName>\n        <label>Lc Date</label>\n        <required>false</required>\n        <trackTrending>false</trackTrending>\n        <type>Date</type>\n    </fields>\n    <fields>\n        <fullName>Lc_Number__c</fullName>\n        <externalId>false</externalId>\n        <label>Lc Number</label>\n        <precision>10</precision>\n        <required>false</required>\n        <scale>2</scale>\n        <trackTrending>false</trackTrending>\n        <type>Number</type>\n        <unique>false</unique>\n    </fields>\n    <fields>\n        <fullName>Lc_Pick__c</fullName>\n        <label>Lc Pick</label>\n        <required>false</required>\n        <trackTrending>false</trackTrending>\n        <type>Picklist</type>\n        <valueSet>\n            <restricted>true</restricted>\n            <valueSetDefinition>\n                <sorted>false</sorted>\n                <value>\n                    <fullName>Red</fullName>\n                    <default>false</default>\n                    <label>Red</label>\n                </value>\n                <value>\n                    <fullName>Green</fullName>\n                    <default>false</default>\n                    <label>Green</label>\n                </value>\n                <value>\n                    <fullName>Blue</fullName>\n                    <default>false</default>\n                    <label>Blue</label>\n                </value>\n            </valueSetDefinition>\n        </valueSet>\n    </fields>\n    <fields>\n        <fullName>Lc_Text__c</fullName>\n        <externalId>false</externalId>\n        <label>Lc Text</label>\n        <length>80</length>\n        <required>false</required>\n        <trackTrending>false</trackTrending>\n        <type>Text</type>\n        <unique>false</unique>\n    </fields>\n    <label>Lc Thing</label>\n    <listViews>\n        <fullName>Lc_List</fullName>\n        <columns>NAME</columns>\n        <columns>Lc_Number__c</columns>\n        <filterScope>Everything</filterScope>\n        <label>Lc List</label>\n    </listViews>\n    <nameField>\n        <label>Lc Thing Name</label>\n        <type>Text</type>\n    </nameField>\n    <pluralLabel>Lc Things</pluralLabel>\n    <recordTypes>\n        <fullName>Lc_Main</fullName>\n        <active>true</active>\n        <label>Lc Main</label>\n        <picklistValues>\n            <picklist>Lc_Pick__c</picklist>\n            <values>\n                <fullName>Green</fullName>\n                <default>false</default>\n            </values>\n            <values>\n                <fullName>Red</fullName>\n                <default>false</default>\n            </values>\n        </picklistValues>\n    </recordTypes>\n    <searchLayouts/>\n    <sharingModel>ReadWrite</sharingModel>\n    <validationRules>\n        <fullName>Lc_Rule</fullName>\n        <active>true</active>\n        <errorConditionFormula>Lc_Number__c &lt; 0</errorConditionFormula>\n        <errorMessage>The number can not be negative</errorMessage>\n    </validationRules>\n    <visibility>Public</visibility>\n    <webLinks>\n        <fullName>Lc_Link</fullName>\n        <availability>online</availability>\n        <displayType>link</displayType>\n        <encodingKey>UTF-8</encodingKey>\n        <hasMenubar>false</hasMenubar>\n        <hasScrollbars>true</hasScrollbars>\n        <hasToolbar>false</hasToolbar>\n        <height>600</height>\n        <isResizable>true</isResizable>\n        <linkType>url</linkType>\n        <masterLabel>Lc Link</masterLabel>\n        <openType>newWindow</openType>\n        <position>none</position>\n        <protected>false</protected>\n        <showsLocation>false</showsLocation>\n        <showsStatus>false</showsStatus>\n        <url>https://example.com/a</url>\n    </webLinks>\n</CustomObject>\n",
+  "permissionsetgroups/Lc_PSG.permissionsetgroup": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<PermissionSetGroup xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <hasActivationRequired>false</hasActivationRequired>\n    <label>Lc PSG</label>\n    <permissionSets>acme__Lc_PS2</permissionSets>\n    <status>Updated</status>\n</PermissionSetGroup>\n",
+  "reports/LcFolder-meta.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ReportFolder xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <name>LcFolder</name>\n</ReportFolder>\n",
+  "reports/LcFolder/Lc_Report.report": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Report xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <columns>\n        <field>CUST_NAME</field>\n    </columns>\n    <columns>\n        <field>Lc_Thing__c.Lc_Number__c</field>\n    </columns>\n    <format>Tabular</format>\n    <name>Lc Report</name>\n    <params>\n        <name>co</name>\n        <value>1</value>\n    </params>\n    <reportType>CustomEntity$Lc_Thing__c</reportType>\n    <scope>organization</scope>\n    <showDetails>true</showDetails>\n    <showGrandTotal>true</showGrandTotal>\n    <showSubTotals>true</showSubTotals>\n    <timeFrameFilter>\n        <dateColumn>CUST_CREATED_DATE</dateColumn>\n        <interval>INTERVAL_CUSTOM</interval>\n    </timeFrameFilter>\n</Report>\n",
+  "sharingRules/Lc_Priv__c.sharingRules": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<SharingRules xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <sharingCriteriaRules>\n        <fullName>Lc_Share</fullName>\n        <accessLevel>Read</accessLevel>\n        <label>Lc Share</label>\n        <sharedTo>\n            <allInternalUsers></allInternalUsers>\n        </sharedTo>\n        <criteriaItems>\n            <field>Name</field>\n            <operation>equals</operation>\n            <value>x</value>\n        </criteriaItems>\n        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>\n    </sharingCriteriaRules>\n    <sharingOwnerRules>\n        <fullName>Lc_Owner</fullName>\n        <accessLevel>Read</accessLevel>\n        <label>Lc Owner</label>\n        <sharedTo>\n            <group>Lc_Group</group>\n        </sharedTo>\n        <sharedFrom>\n            <allInternalUsers></allInternalUsers>\n        </sharedFrom>\n    </sharingOwnerRules>\n</SharingRules>\n",
+  "sharingRules/Lc_Thing__c.sharingRules": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<SharingRules xmlns=\"http://soap.sforce.com/2006/04/metadata\"/>\n\n",
+  "staticresources/LcRes.resource": ".lc { color: red; }\n",
+  "staticresources/LcRes.resource-meta.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<StaticResource xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <cacheControl>Public</cacheControl>\n    <contentType>text/css</contentType>\n</StaticResource>\n",
+  "staticresources/LcZip.resource": {
+   "base64": "UEsDBBQAAAgIAAAAIVDb90f5EgAAABAAAAAFAAAAYS50eHRLzs8rSc0rUchPU0jUK6koAQBQSwMEFAAACAgAAAAhUNwEUHYUAAAAEgAAAAcAAABiL2MudHh0S87PK0nNK1HIT1NI0k/WK6koAQBQSwECFAMUAAAICAAAACFQ2/dH+RIAAAAQAAAABQAAAAAAAAAAAAAApIEAAAAAYS50eHRQSwECFAMUAAAICAAAACFQ3ARQdhQAAAASAAAABwAAAAAAAAAAAAAApIE1AAAAYi9jLnR4dFBLBQYAAAAAAgACAGgAAABuAAAAAAA="
+  },
+  "staticresources/LcZip.resource-meta.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<StaticResource xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <cacheControl>Public</cacheControl>\n    <contentType>application/zip</contentType>\n</StaticResource>\n",
+  "tabs/Lc_Thing__c.tab": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CustomTab xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <customObject>true</customObject>\n    <motif>Custom53: Bell</motif>\n</CustomTab>\n",
+  "triggers/LcThingTrigger.trigger": "trigger LcThingTrigger on Lc_Thing__c (before insert) {\n    for (Lc_Thing__c t : Trigger.new) {\n        t.Lc_Text__c = t.Lc_Text__c == null ? 'new' : t.Lc_Text__c;\n    }\n}",
+  "triggers/LcThingTrigger.trigger-meta.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ApexTrigger xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <apiVersion>66.0</apiVersion>\n    <status>Active</status>\n</ApexTrigger>\n",
+  "workflows/Lc_Thing__c.workflow": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Workflow xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n    <fieldUpdates>\n        <fullName>Lc_Update</fullName>\n        <field>Lc_Text__c</field>\n        <literalValue>x</literalValue>\n        <name>Lc Update</name>\n        <notifyAssignee>false</notifyAssignee>\n        <operation>Literal</operation>\n        <protected>false</protected>\n        <reevaluateOnChange>false</reevaluateOnChange>\n    </fieldUpdates>\n</Workflow>\n"
+ }
+}
