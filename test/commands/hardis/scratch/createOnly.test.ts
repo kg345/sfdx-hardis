@@ -9,6 +9,7 @@ import fs from '../../../../src/common/utils/fsUtils.js';
 import { Parser } from '@oclif/core';
 import { expect } from 'chai';
 import ScratchCreate from '../../../../src/commands/hardis/scratch/create.js';
+import { pickEnv, restoreEnv } from '../../../utils/env.js';
 import { PROJECT_SCRATCH_DEF_FILE } from '../../../../src/common/utils/orgInitUtils.js';
 
 const username = 'hub@example.invalid';
@@ -297,12 +298,12 @@ describe('create-only project and local state', () => {
       delete command.isolatedInputs;
       const cwd = process.cwd();
       const dir = mkdtempSync(join(tmpdir(), 'create-only-'));
-      const env = process.env;
+      const previousEnv = pickEnv(['SCRATCH_ORG_ALIAS', 'DEVHUB_ALIAS']);
       const effects: string[] = [];
       const aliases = { getAll: () => ({ projectHub: scenario === 'project conflict' ? 'other' : username, envHub: username }), set: () => effects.push('alias') };
       try {
         process.chdir(dir);
-        process.env = { ...env, SCRATCH_ORG_ALIAS: alias, DEVHUB_ALIAS: scenario.startsWith('target-') ? username : 'envHub' };
+        Object.assign(process.env, { SCRATCH_ORG_ALIAS: alias, DEVHUB_ALIAS: scenario.startsWith('target-') ? username : 'envHub' });
         if (scenario === 'project conflict') delete process.env.DEVHUB_ALIAS;
         mkdirSync('config');
         writeFileSync(PROJECT_SCRATCH_DEF_FILE, JSON.stringify(definition));
@@ -335,7 +336,7 @@ describe('create-only project and local state', () => {
         expect(effects).to.be.empty;
       } finally {
         mock.restoreAll();
-        process.env = env;
+        restoreEnv(previousEnv);
         process.chdir(cwd);
         rmSync(dir, { recursive: true, force: true });
       }

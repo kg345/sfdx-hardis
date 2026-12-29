@@ -11,6 +11,7 @@ import {
   findVariableReferences,
   resolveVariables,
 } from '../../../src/common/actionsProvider/browserforce/browserforceVariables.js';
+import { pickEnv, restoreEnv } from '../../utils/env.js';
 import { FIXTURE_CATALOG, installBrowserforceFixture } from './browserforceFixture.js';
 
 describe('Browserforce plugin detection', () => {
@@ -92,7 +93,7 @@ describe('Browserforce variables', () => {
   });
 
   it('reads the variable of the target branch first, then the plain one, and lists what is missing', async () => {
-    const previous = { ...process.env };
+    const previous = pickEnv(['BF_TEST_SECRET_UAT', 'BF_TEST_SECRET', 'BF_TEST_MISSING']);
     process.env.BF_TEST_SECRET_UAT = 'uat-value';
     process.env.BF_TEST_SECRET = 'default-value';
     delete process.env.BF_TEST_MISSING;
@@ -104,13 +105,13 @@ describe('Browserforce variables', () => {
       const integration = await resolveVariables([{ name: 'BF_TEST_SECRET', path: 'a' }], 'integration');
       expect(integration.env).to.deep.equal({ BF_TEST_SECRET: 'default-value' });
     } finally {
-      process.env = previous;
+      restoreEnv(previous);
     }
   });
 
   it('masks only the values of the references that are secrets', async () => {
     const { redactSecrets } = await import('../../../src/common/utils/secretMaskingUtils.js');
-    const previous = { ...process.env };
+    const previous = pickEnv(['BF_TEST_DENSITY', 'BF_TEST_PASSWORD']);
     process.env.BF_TEST_DENSITY = 'Compactissimo';
     process.env.BF_TEST_PASSWORD = 'Sup3rS3cretValue';
     try {
@@ -122,7 +123,7 @@ describe('Browserforce variables', () => {
       expect(redactSecrets('Compactissimo')).to.equal('Compactissimo');
       expect(redactSecrets('Sup3rS3cretValue')).to.not.contain('Sup3rS3cretValue');
     } finally {
-      process.env = previous;
+      restoreEnv(previous);
     }
   });
 
