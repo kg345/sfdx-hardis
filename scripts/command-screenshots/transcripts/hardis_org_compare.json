@@ -1,0 +1,263 @@
+{
+  "command": "hardis:org:compare",
+  "exitCode": 0,
+  "events": [
+    {
+      "delay": 0,
+      "message": {
+        "event": "initClient"
+      }
+    },
+    {
+      "delay": 400,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "action",
+        "message": "🦙 What do you want to compare?",
+        "isQuestion": true
+      }
+    },
+    {
+      "delay": 50,
+      "message": {
+        "event": "prompts",
+        "prompts": [
+          {
+            "type": "multiselect",
+            "name": "value",
+            "message": "🦙 What do you want to compare?",
+            "description": "Tick one or several groups, or all of them",
+            "choices": [
+              {
+                "title": "Objects and fields",
+                "description": "Objects, fields, record types, validation rules, picklist values and labels",
+                "value": "objects"
+              },
+              {
+                "title": "Page layouts and screens",
+                "description": "Page layouts, Lightning pages, list views, buttons, tabs and apps",
+                "value": "screens"
+              },
+              {
+                "title": "Automation",
+                "description": "Flows, workflow rules, approval processes, assignment and escalation rules",
+                "value": "automation"
+              },
+              {
+                "title": "User access",
+                "description": "Profiles, permission sets, roles, groups, queues and sharing rules",
+                "value": "access"
+              },
+              {
+                "title": "Code",
+                "description": "Apex, Visualforce, Lightning components and static resources",
+                "value": "code"
+              },
+              {
+                "title": "Reports and dashboards",
+                "description": "Reports, dashboards and report types",
+                "value": "reports"
+              },
+              {
+                "title": "Everything else",
+                "description": "All the other metadata, such as settings, email templates and translations. It takes much longer",
+                "value": "other"
+              },
+              {
+                "title": "Choose metadata types",
+                "description": "For people who know the names that Salesforce gives to metadata types",
+                "value": "types"
+              }
+            ],
+            "optionsPerPage": 9999
+          }
+        ]
+      }
+    },
+    {
+      "delay": 100,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "log",
+        "message": "Objects and fields\nPage layouts and screens\nUser access"
+      }
+    },
+    {
+      "delay": 400,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "action",
+        "message": "🦙 Save this choice as a filter? Type a name, or press enter to skip. A filter with the same name is replaced",
+        "isQuestion": true
+      }
+    },
+    {
+      "delay": 50,
+      "message": {
+        "event": "prompts",
+        "prompts": [
+          {
+            "type": "text",
+            "name": "value",
+            "message": "🦙 Save this choice as a filter? Type a name, or press enter to skip. A filter with the same name is replaced",
+            "description": "A saved filter makes the same choice again in one click, for any org"
+          }
+        ]
+      }
+    },
+    {
+      "delay": 100,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "log",
+        "message": "Installation release"
+      }
+    },
+    {
+      "delay": 400,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "action",
+        "message": "What is compared: CustomObject, CustomField, RecordType, ValidationRule, GlobalValueSet, StandardValueSet, CustomMetadata, CustomLabel, Layout, FlexiPage, ListView, QuickAction, CustomTab, CustomApplication, WebLink, Profile, PermissionSet, PermissionSetGroup, Role, Group, ... (+2)"
+      }
+    },
+    {
+      "delay": 200,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "success",
+        "message": "Filter saved: Installation release"
+      }
+    },
+    {
+      "delay": 400,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "action",
+        "message": "Listing the metadata in helios-dev and helios-uat"
+      }
+    },
+    {
+      "delay": 1500,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "log",
+        "message": "Items found in helios-dev: 418"
+      }
+    },
+    {
+      "delay": 80,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "log",
+        "message": "Items found in helios-uat: 416"
+      }
+    },
+    {
+      "delay": 200,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "action",
+        "message": "Reading whole profiles and permission sets: 31"
+      }
+    },
+    {
+      "delay": 400,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "action",
+        "message": "Retrieving and comparing the items"
+      }
+    },
+    {
+      "delay": 2000,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "action",
+        "message": "Comparison of helios-dev and helios-uat"
+      }
+    },
+    {
+      "delay": 80,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "log",
+        "message": "Only in helios-dev: 3"
+      }
+    },
+    {
+      "delay": 80,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "log",
+        "message": "Different: 3"
+      }
+    },
+    {
+      "delay": 80,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "log",
+        "message": "Only in helios-uat: 1"
+      }
+    },
+    {
+      "delay": 80,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "log",
+        "message": "The same: 412"
+      }
+    },
+    {
+      "delay": 200,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "table",
+        "message": "[{\"Type\":\"CustomField\",\"Name\":\"Installation__c.Checklist_Status__c\",\"Result\":\"Only in helios-dev\",\"What differs\":\"Only in helios-dev. 2 profiles or permission sets can use it\"},{\"Type\":\"CustomField\",\"Name\":\"Panel_Batch__c.Warranty_Term__c\",\"Result\":\"Different\",\"What differs\":\"Label: Warranty term (years) in helios-dev, Warranty term in helios-uat\"},{\"Type\":\"ListView\",\"Name\":\"Installation__c.Checklists_To_Do\",\"Result\":\"Only in helios-dev\",\"What differs\":\"Only in helios-dev\"},{\"Type\":\"PermissionSet\",\"Name\":\"Helios_Delivery_Crew\",\"Result\":\"Different\",\"What differs\":\"Helios_Delivery_Crew can read and edit Installation__c.Crew__c in helios-dev, but has no access to it in helios-uat\"},{\"Type\":\"Profile\",\"Name\":\"Helios Delivery\",\"Result\":\"Different\",\"What differs\":\"Helios Delivery can read and edit Installation__c.Crew__c in helios-dev, but only read it in helios-uat\"},{\"Type\":\"Role\",\"Name\":\"Regional_Installer\",\"Result\":\"Only in helios-uat\",\"What differs\":\"Only in helios-uat\"},{\"Type\":\"ValidationRule\",\"Name\":\"Installation__c.Install_Date_Required\",\"Result\":\"Only in helios-dev\",\"What differs\":\"Only in helios-dev\"}]"
+      }
+    },
+    {
+      "delay": 150,
+      "message": {
+        "event": "reportFile",
+        "file": "hardis-report/org-compare-helios-dev-vs-helios-uat-2026-12-29_14-32-05-123Z.csv",
+        "title": "Org comparison report (CSV)",
+        "type": "report"
+      }
+    },
+    {
+      "delay": 150,
+      "message": {
+        "event": "reportFile",
+        "file": "hardis-report/xls/org-compare-helios-dev-vs-helios-uat-2026-12-29_14-32-05-123Z.xlsx",
+        "title": "Org comparison report (XLSX)",
+        "type": "report"
+      }
+    },
+    {
+      "delay": 150,
+      "message": {
+        "event": "reportFile",
+        "file": "hardis-report/org-compare-helios-dev-vs-helios-uat-2026-12-29_14-32-05-123Z-package.xml",
+        "title": "package.xml of the added and changed items",
+        "type": "report"
+      }
+    },
+    {
+      "delay": 80,
+      "message": {
+        "event": "commandLogLine",
+        "logType": "log",
+        "message": "- package.xml: hardis-report/org-compare-helios-dev-vs-helios-uat-2026-12-29_14-32-05-123Z-package.xml"
+      }
+    },
+    {
+      "delay": 200,
+      "message": {
+        "event": "closeClient",
+        "status": "success"
+      }
+    }
+  ]
+}

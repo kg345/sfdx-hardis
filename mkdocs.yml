@@ -388,6 +388,7 @@ nav:
           - toml2csv: hardis/misc/toml2csv.md
       - hardis:org:
           - community update: hardis/org/community/update.md
+          - compare: hardis/org/compare.md
           - configure data: hardis/org/configure/data.md
           - configure files: hardis/org/configure/files.md
           - configure generic-prompt: hardis/org/configure/generic-prompt.md

@@ -335,6 +335,7 @@ Each link is the Markdown source of a page: `docs/<page>.md` is published at `ht
 ### hardis:org
 
 - [hardis:org:community:update](https://raw.githubusercontent.com/hardisgroupcom/sfdx-hardis/main/docs/hardis/org/community/update.md): Update a community status.
+- [hardis:org:compare - Compare two orgs, or a project with an org](https://raw.githubusercontent.com/hardisgroupcom/sfdx-hardis/main/docs/hardis/org/compare.md): Shows what differs between two orgs, or between the project in the current folder and an org.
 - [hardis:org:configure:data - Configure Data project](https://raw.githubusercontent.com/hardisgroupcom/sfdx-hardis/main/docs/hardis/org/configure/data.md): Configures a Salesforce Data Migration Utility (SFDMU) project for data export and import operations.
 - [hardis:org:configure:files - Configure File export project](https://raw.githubusercontent.com/hardisgroupcom/sfdx-hardis/main/docs/hardis/org/configure/files.md): Configures a project for exporting file attachments from a Salesforce org.
 - [hardis:org:configure:generic-prompt - Configure Generic Prompt Template](https://raw.githubusercontent.com/hardisgroupcom/sfdx-hardis/main/docs/hardis/org/configure/generic-prompt.md): Deploys the SfdxHardisGenericPrompt GenAiPromptTemplate metadata to a Salesforce org, enabling AI prompt integration via sfdx-hardis.

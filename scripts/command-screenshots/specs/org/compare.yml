@@ -1,0 +1,21 @@
+command: hardis:org:compare
+run: sf hardis:org:compare --source-org helios-dev --target-org helios-uat
+mode: replay
+org: none
+caption: "What differs between the Helios development and UAT sandboxes, with one plain sentence per item"
+answers:
+  - q: "What do you want to compare"
+    choice: "^(Objects and fields|Page layouts and screens|User access)$"
+    shot: true
+    caption: "Tick what to compare, without knowing the names of the metadata types"
+    pills:
+      - text: "Choose metadata types"
+        legend: "Or pick precise metadata types"
+  - q: "Save this choice as a filter"
+    value: "Installation release"
+    shot: true
+    caption: "Give the choice a name to use it again, or press enter to skip"
+pills:
+  - text: "package.xml of the added and changed items"
+    legend: "What to deploy to bring these changes to the other org"
+    button: true

@@ -2,6 +2,8 @@
 
 ## [beta] (main)
 
+- New [hardis:org:compare](https://sfdx-hardis.cloudity.com/hardis/org/compare/): shows what differs between two orgs, or between your project and an org, in plain sentences. Tick what to compare, save your choice as a filter, and get an Excel report and the `package.xml` of the differences.
+
 ## [8.32.0] 2026-12-29
 
 - [hardis:project:deploy:smart](https://sfdx-hardis.cloudity.com/hardis/project/deploy/smart/): the tips of three frequent Apex errors are now shown in the job log and the Pull Request comment: `Variable does not exist`, `Invalid type` and `Invalid field for upsert`.

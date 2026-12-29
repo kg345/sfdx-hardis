@@ -1,0 +1,105 @@
+{
+  "mode": "replace",
+  "title": "Org comparison",
+  "columns": [
+    "Type",
+    "Name",
+    "Result",
+    "What differs",
+    "In helios-dev",
+    "In helios-uat",
+    "Reason"
+  ],
+  "rows": [
+    {
+      "Type": "CustomField",
+      "Name": "Installation__c.Checklist_Status__c",
+      "Result": "Only in helios-dev",
+      "What differs": "Only in helios-dev. 2 profiles or permission sets can use it",
+      "In helios-dev": "",
+      "In helios-uat": "",
+      "Reason": ""
+    },
+    {
+      "Type": "CustomField",
+      "Name": "Panel_Batch__c.Warranty_Term__c",
+      "Result": "Different",
+      "What differs": "Label: Warranty term (years) in helios-dev, Warranty term in helios-uat",
+      "In helios-dev": "",
+      "In helios-uat": "",
+      "Reason": ""
+    },
+    {
+      "Type": "CustomField",
+      "Name": "Panel_Batch__c.Warranty_Term__c",
+      "Result": "Different",
+      "What differs": "Label: Warranty term (years) in helios-dev, Warranty term in helios-uat",
+      "In helios-dev": "Warranty term (years)",
+      "In helios-uat": "Warranty term",
+      "Reason": ""
+    },
+    {
+      "Type": "ListView",
+      "Name": "Installation__c.Checklists_To_Do",
+      "Result": "Only in helios-dev",
+      "What differs": "Only in helios-dev",
+      "In helios-dev": "",
+      "In helios-uat": "",
+      "Reason": ""
+    },
+    {
+      "Type": "PermissionSet",
+      "Name": "Helios_Delivery_Crew",
+      "Result": "Different",
+      "What differs": "Helios_Delivery_Crew can read and edit Installation__c.Crew__c in helios-dev, but has no access to it in helios-uat",
+      "In helios-dev": "",
+      "In helios-uat": "",
+      "Reason": ""
+    },
+    {
+      "Type": "PermissionSet",
+      "Name": "Helios_Delivery_Crew",
+      "Result": "Different",
+      "What differs": "Helios_Delivery_Crew can read and edit Installation__c.Crew__c in helios-dev, but has no access to it in helios-uat",
+      "In helios-dev": "read and edit",
+      "In helios-uat": "no access",
+      "Reason": ""
+    },
+    {
+      "Type": "Profile",
+      "Name": "Helios Delivery",
+      "Result": "Different",
+      "What differs": "Helios Delivery can read and edit Installation__c.Crew__c in helios-dev, but only read it in helios-uat",
+      "In helios-dev": "",
+      "In helios-uat": "",
+      "Reason": ""
+    },
+    {
+      "Type": "Profile",
+      "Name": "Helios Delivery",
+      "Result": "Different",
+      "What differs": "Helios Delivery can read and edit Installation__c.Crew__c in helios-dev, but only read it in helios-uat",
+      "In helios-dev": "read and edit",
+      "In helios-uat": "read",
+      "Reason": ""
+    },
+    {
+      "Type": "Role",
+      "Name": "Regional_Installer",
+      "Result": "Only in helios-uat",
+      "What differs": "Only in helios-uat",
+      "In helios-dev": "",
+      "In helios-uat": "",
+      "Reason": ""
+    },
+    {
+      "Type": "ValidationRule",
+      "Name": "Installation__c.Install_Date_Required",
+      "Result": "Only in helios-dev",
+      "What differs": "Only in helios-dev",
+      "In helios-dev": "",
+      "In helios-uat": "",
+      "Reason": ""
+    }
+  ]
+}

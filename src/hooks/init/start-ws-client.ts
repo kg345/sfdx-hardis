@@ -18,6 +18,7 @@ const DISABLE_WEBSOCKET_COMMANDS = new Set([
 // would open one on every click.
 // The same commands started by a click run in a terminal without --json and keep their tab.
 const BACKGROUND_JSON_COMMANDS = new Set([
+  'hardis:org:compare', // Compare orgs screen
   'hardis:project:function:list', // DevOps Pipeline and Pipeline Configuration panels
   'hardis:scratch:pool:view', // Status panel
   'hardis:work:backpromote', // Backpromote panel

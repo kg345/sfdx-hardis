@@ -19,6 +19,11 @@ describe('isBackgroundJsonCall()', () => {
     expect(isBackgroundJsonCall('hardis:scratch:pool:view', ['--json'])).to.be.true;
   });
 
+  it('keeps the org comparison of the Compare orgs screen away from the extension WebSocket', () => {
+    expect(isBackgroundJsonCall('hardis:org:compare', ['--target-org', 'uat', '--group', 'objects', '--json'])).to.be.true;
+    expect(isBackgroundJsonCall('hardis:org:compare', ['--target-org', 'uat'])).to.be.false;
+  });
+
   it('still connects the same commands launched in a terminal, and every other command', () => {
     expect(isBackgroundJsonCall('hardis:work:backpromote', ['--auto', '--parent-branch', 'integration'])).to.be.false;
     expect(isBackgroundJsonCall('hardis:project:function:list', [])).to.be.false;
