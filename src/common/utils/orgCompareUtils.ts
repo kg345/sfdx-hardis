@@ -23,13 +23,13 @@ interface ItemXml {
 }
 
 /** Parsed XML by file: thousands of labels can share one file */
-type ParsedFiles = Map<string, any>;
+export type ParsedFiles = Map<string, any>;
 
 /**
  * Tags of an item that a deployment can not change, so a difference on them is no reason to deploy.
  * UserAccessPolicy: every deployment puts the status back to Design, whatever the file says.
  */
-const TAGS_NOT_DEPLOYED: Record<string, string[]> = {
+export const TAGS_NOT_DEPLOYED: Record<string, string[]> = {
   UserAccessPolicy: ['status'],
 };
 
@@ -38,7 +38,7 @@ const TAGS_NOT_DEPLOYED: Record<string, string[]> = {
  * parser of source-deploy-retrieve does the opposite: a changed space would be seen as identical, and a
  * comment as a difference with the org for ever.
  */
-const ITEM_XML_PARSER = new XMLParser({
+export const ITEM_XML_PARSER = new XMLParser({
   ignoreAttributes: false,
   parseTagValue: false,
   parseAttributeValue: false,
@@ -177,7 +177,7 @@ export async function compareItemsWithRetrieve(options: {
 }
 
 /** Items Salesforce answered it does not have: nothing else proves that an item is absent from the org */
-function listItemsNotFoundInOrg(retrieved: any): Set<string> {
+export function listItemsNotFoundInOrg(retrieved: any): Set<string> {
   const files = [retrieved?.result?.files || []].flat();
   const texts = [...files.map((file: any) => file?.error), ...listRetrieveMessages(retrieved), retrieved?.message];
   const notFound = new Set<string>();
@@ -201,7 +201,7 @@ function listRetrieveMessages(retrieved: any): string[] {
 }
 
 /** The children are added too: a manifest listing a parent and its child gives the component of the parent only */
-function groupByKey(components: SourceComponent[]): Map<string, SourceComponent[]> {
+export function groupByKey(components: SourceComponent[]): Map<string, SourceComponent[]> {
   const byKey = new Map<string, SourceComponent[]>();
   for (const component of components.flatMap((item) => [item, ...item.getChildren()])) {
     const key = normalizeKey(component.type.name, component.fullName);
@@ -210,12 +210,16 @@ function groupByKey(components: SourceComponent[]): Map<string, SourceComponent[
   return byKey;
 }
 
+export function normalizeKey(type: string, name: string): string {
+  return toMetadataKey(type, decodeName(name));
+}
+
 // A layout can be named with encoded characters in one place and plain ones in the other
-function normalizeKey(type: string, name: string): string {
+export function decodeName(name: string): string {
   try {
-    return toMetadataKey(type, decodeURIComponent(name));
+    return decodeURIComponent(name);
   } catch {
-    return toMetadataKey(type, name);
+    return name;
   }
 }
 
@@ -247,7 +251,7 @@ async function isSameItem(repositoryComponents: SourceComponent[], orgComponents
 }
 
 /** XML of an item and of its child items once parsed, and its other files by relative path */
-async function readItem(components: SourceComponent[], parsedFiles: ParsedFiles): Promise<{ xml: Map<string, ItemXml>; contents: Map<string, string> }> {
+export async function readItem(components: SourceComponent[], parsedFiles: ParsedFiles): Promise<{ xml: Map<string, ItemXml>; contents: Map<string, string> }> {
   const xml = new Map<string, ItemXml>();
   const contents = new Map<string, string>();
   for (const component of components) {
@@ -279,7 +283,7 @@ async function parseItemXml(item: SourceComponent, xmlFile: string, parsedFiles:
 }
 
 /** XML of an item without its header and its namespaces, and with its API version apart (0 when it has none) */
-function readItemXml(parsedXml: any, childTags: Set<string | undefined> = new Set()): ItemXml {
+export function readItemXml(parsedXml: any, childTags: Set<string | undefined> = new Set()): ItemXml {
   const content: Record<string, unknown> = {};
   let apiVersion = 0;
   for (const [tag, item] of Object.entries<any>(parsedXml || {})) {
@@ -321,7 +325,7 @@ function isLocalOnlyFile(file: string): boolean {
   return /[\\/]__tests__[\\/]/.test(file) || ['jsconfig.json', '.eslintrc.json'].includes(path.basename(file));
 }
 
-async function isSameFile(repositoryFile: string, orgFile: string): Promise<boolean> {
+export async function isSameFile(repositoryFile: string, orgFile: string): Promise<boolean> {
   const [repositoryContent, orgContent] = await Promise.all([fs.readFile(repositoryFile), fs.readFile(orgFile)]);
   if (repositoryContent.equals(orgContent)) {
     return true;

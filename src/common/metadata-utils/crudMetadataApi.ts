@@ -10,7 +10,7 @@ import { XMLBuilder, XMLParser } from 'fast-xml-parser';
 import c from 'chalk';
 import fs from '../utils/fsUtils.js';
 import * as path from 'path';
-import { createTempDir, uxLog } from '../utils/index.js';
+import { createTempDir, removeTempDir, uxLog } from '../utils/index.js';
 import { t } from '../utils/i18n.js';
 import { isThrottlingError, mapInAdaptiveBatchesSettled, retryOnThrottling } from '../utils/adaptiveBatch.js';
 
@@ -40,6 +40,10 @@ export type CrudMetadataOutcome = {
   failures: CrudComponentResult[];
   // Components left untouched because their type is not addressable by the CRUD Metadata API.
   skipped: CrudComponentResult[];
+  // Failures of a read where Salesforce answered that the org does not have the component. Any other failure proves nothing.
+  absent?: Set<CrudComponentResult>;
+  // Failures of a read where Salesforce answered nothing about the component
+  unanswered?: Set<CrudComponentResult>;
 };
 
 // SDR registry adapters whose source representation carries non-XML content (Apex/Visualforce
@@ -151,7 +155,7 @@ export const DEFAULT_READ_CONCURRENCY = 5;
 const READ_CONCURRENCY_LADDER = [4, 2, 1];
 // Pause before reading again the calls the org refused, longer each time: an instance that is
 // unavailable for half a minute must not fail a backup that retrieved for an hour
-const READ_RETRY_PAUSES_MS = [2000, 5000, 15000, 30000];
+export const READ_RETRY_PAUSES_MS = [2000, 5000, 15000, 30000];
 
 // Number of calls sent side by side, largest first: when the org pushes back, the calls it refused
 // are read again at the next size, which is kept for the rest of the run.
@@ -290,7 +294,7 @@ function cleanReadResult(result: Record<string, any>): Record<string, any> {
 }
 
 // An entry is inactive when it has at least one boolean field and every boolean field is false.
-function isInactiveEntry(entry: any): boolean {
+export function isInactiveEntry(entry: any): boolean {
   if (!isPlainObject(entry)) {
     return false;
   }
@@ -368,6 +372,8 @@ export interface CrudReadOptions {
   debug?: boolean;
   // Drop the permission entries that grant nothing (see removeInactiveEntries)
   activeOnly?: boolean;
+  // Decides how the files are split (default: the options of the project of the current folder)
+  registry?: RegistryAccess;
   // readMetadata calls sent side by side (default DEFAULT_READ_CONCURRENCY, 1 reads one call at a time)
   concurrency?: number;
   // Pause function, replaceable in tests
@@ -386,7 +392,7 @@ interface MetadataFileSpec {
 
 export async function crudReadMetadatas(options: CrudReadOptions): Promise<CrudMetadataOutcome> {
   const { conn, componentSet, outputDir, chunkSizeOverride, commandThis, debug, activeOnly } = options;
-  const registry = new RegistryAccess();
+  const registry = options.registry ?? new RegistryAccess();
   // Read once, and only when a type that carries tab settings is read with activeOnly
   let validTabNames: Set<string> | null | undefined;
 
@@ -396,8 +402,9 @@ export async function crudReadMetadatas(options: CrudReadOptions): Promise<CrudM
 
   // Accumulate metadata-format files (top-level types and parent-wrapped child types).
   const fileSpecs = new Map<string, MetadataFileSpec>();
-  const tmpMdRoot = await createTempDir();
 
+  const absent = new Set<CrudComponentResult>();
+  const unanswered = new Set<CrudComponentResult>();
   const readCalls: ReadCall[] = [];
   for (const [typeName, comps] of Object.entries(byType)) {
     const size = resolveEffectiveChunkSize(typeName, chunkSizeOverride);
@@ -451,10 +458,15 @@ export async function crudReadMetadatas(options: CrudReadOptions): Promise<CrudM
         resultsByName.set(res.fullName, res);
       }
     }
+    // A missing component has a result of its own, without a name
+    const isEveryMissingNameAnswered =
+      results.filter((res) => !res?.fullName).length === fullNames.filter((fullName) => !resultsByName.has(fullName)).length;
     for (const fullName of fullNames) {
       const res = resultsByName.get(fullName) ?? (results.length === 1 && fullNames.length === 1 ? results[0] : null);
       if (!res?.fullName) {
-        failures.push({ type: typeName, fullName, status: 'error', error: t('crudComponentNotFoundInOrg') });
+        const failure: CrudComponentResult = { type: typeName, fullName, status: 'error', error: t('crudComponentNotFoundInOrg') };
+        failures.push(failure);
+        (isEveryMissingNameAnswered ? absent : unanswered).add(failure);
         continue;
       }
       if (activeOnly && validTabNames === undefined && ACTIVE_ONLY_TYPES.includes(typeName)) {
@@ -478,12 +490,7 @@ export async function crudReadMetadatas(options: CrudReadOptions): Promise<CrudM
 
   // Write all metadata-format files, then convert to source format (handles decomposition).
   if (fileSpecs.size > 0) {
-    for (const [relPath, spec] of fileSpecs.entries()) {
-      const absPath = path.join(tmpMdRoot, relPath);
-      await fs.ensureDir(path.dirname(absPath));
-      await fs.writeFile(absPath, buildMetadataXml(spec.rootElementName, spec.data));
-    }
-    const writtenFiles = await convertMetadataDirToSource(tmpMdRoot, outputDir, options.packageDirs);
+    const writtenFiles = await writeInSourceFormat(fileSpecs, outputDir, registry, options.packageDirs);
     // Attach written file paths to successes where we can match them.
     for (const success of successes) {
       const match = writtenFiles.find((f) => f.type === success.type && f.fullName === success.fullName);
@@ -493,7 +500,7 @@ export async function crudReadMetadatas(options: CrudReadOptions): Promise<CrudM
     }
   }
 
-  return { successes, failures, skipped: skippedResults };
+  return { successes, failures, skipped: skippedResults, absent, unanswered };
 }
 
 // Place a read result into the in-memory file map, wrapping child types under their parent.
@@ -528,23 +535,39 @@ interface ConvertedFile {
   filePath: string;
 }
 
+/** The metadata-format files hold whole Profiles, so no copy of them stays in the temporary folder */
+async function writeInSourceFormat(fileSpecs: Map<string, MetadataFileSpec>, outputDir: string, registry: RegistryAccess, packageDirs?: string[]): Promise<ConvertedFile[]> {
+  const tmpMdRoot = await createTempDir();
+  try {
+    for (const [relPath, spec] of fileSpecs.entries()) {
+      const absPath = path.join(tmpMdRoot, relPath);
+      await fs.ensureDir(path.dirname(absPath));
+      await fs.writeFile(absPath, buildMetadataXml(spec.rootElementName, spec.data));
+    }
+    return await convertMetadataDirToSource(tmpMdRoot, outputDir, registry, packageDirs);
+  } finally {
+    await removeTempDir(tmpMdRoot);
+  }
+}
+
 // Resolve a metadata-format directory and convert it to source format into outputDir.
 // Merges with any existing source in packageDirs so files are overwritten in place.
 async function convertMetadataDirToSource(
   mdRoot: string,
   outputDir: string,
+  registry: RegistryAccess,
   packageDirs?: string[]
 ): Promise<ConvertedFile[]> {
-  const resolver = new MetadataResolver();
+  const resolver = new MetadataResolver(registry);
   const components = resolver.getComponentsFromPath(mdRoot);
   let mergeWith: any[] = [];
   if (packageDirs?.length) {
     const existing = packageDirs.filter((dir) => fs.existsSync(dir));
     if (existing.length) {
-      mergeWith = ComponentSet.fromSource(existing).getSourceComponents().toArray();
+      mergeWith = ComponentSet.fromSource({ fsPaths: existing, registry }).getSourceComponents().toArray();
     }
   }
-  const result = await new MetadataConverter().convert(components, 'source', {
+  const result = await new MetadataConverter(registry).convert(components, 'source', {
     type: 'merge',
     mergeWith,
     defaultDirectory: outputDir,

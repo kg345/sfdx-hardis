@@ -10,6 +10,7 @@ import {
   parallelReadCallSizes,
   DEFAULT_READ_CONCURRENCY,
 } from '../../../src/common/metadata-utils/crudMetadataApi.js';
+import { pickEnv, restoreEnv } from '../../utils/env.js';
 
 const noSleep = async () => { };
 const commandThis = { ux: { log: () => { } } };
@@ -168,5 +169,40 @@ describe('crudReadMetadatas() parallel calls', () => {
     expect(outcome.failures).to.have.length(1);
     expect(outcome.failures[0]).to.include({ type: 'Profile', fullName: 'B', status: 'error' });
     expect(outcome.failures[0].error).to.contain('INVALID_CROSS_REFERENCE_KEY');
+  });
+
+  it('leaves no copy of the Profiles in the temporary folder, even when they can not be saved', async () => {
+    const previousTemp = pickEnv(['TMPDIR', 'TMP', 'TEMP']);
+    const outputDir = tempOutputDir();
+    const temp = tempOutputDir();
+    Object.keys(previousTemp).forEach((name) => (process.env[name] = temp));
+    try {
+      const { conn } = recordingConnection(0);
+      const { successes } = await crudReadMetadatas({ conn, componentSet: profileSet(['A']), outputDir, commandThis, sleep: noSleep });
+      expect(successes.map(({ filePath }) => filePath && fs.existsSync(filePath)), 'the file given to the caller is gone').to.deep.equal([true]);
+      expect(fs.readdirSync(temp)).to.deep.equal([]);
+      const file = path.join(outputDir, 'not-a-folder');
+      fs.writeFileSync(file, '');
+      const failure = await crudReadMetadatas({ conn, componentSet: profileSet(['A']), outputDir: file, commandThis, sleep: noSleep }).catch((error) => error);
+      expect(failure).to.be.instanceOf(Error);
+      expect(fs.readdirSync(temp)).to.deep.equal([]);
+    } finally {
+      restoreEnv(previousTemp);
+    }
+  });
+
+  it('tells a component the org does not have from one it gave no answer about', async () => {
+    const readTwo = async (answer: any[]) => {
+      const conn: any = { metadata: { read: async () => answer } };
+      const outputDir = tempOutputDir();
+      const outcome = await crudReadMetadatas({ conn, componentSet: profileSet(['A', 'B']), outputDir, commandThis, sleep: noSleep });
+      const namesOf = (results?: Set<{ fullName: string }>) => [...(results ?? [])].map((result) => result.fullName);
+      expect(Object.keys(outcome.failures[0]), 'the failures given to the other callers changed').to.deep.equal(['type', 'fullName', 'status', 'error']);
+      return { absent: namesOf(outcome.absent), unanswered: namesOf(outcome.unanswered) };
+    };
+    const profileA = { fullName: 'A', userLicense: 'Salesforce' };
+    expect(await readTwo([profileA, { fieldPermissions: [] }])).to.deep.equal({ absent: ['B'], unanswered: [] });
+    expect(await readTwo([profileA]), 'a missing answer was taken for an absence').to.deep.equal({ absent: [], unanswered: ['B'] });
+    expect(await readTwo([profileA, { fullName: 'Other' }]), 'an answer about something else was taken for an absence').to.deep.equal({ absent: [], unanswered: ['B'] });
   });
 });

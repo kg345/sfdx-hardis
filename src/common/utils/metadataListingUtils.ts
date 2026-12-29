@@ -13,7 +13,7 @@ export interface ListedComponent {
 
 // Metadata API types listing the folders of each folder type. EmailTemplate has two:
 // Classic email templates live in EmailFolder folders, Lightning ones in EmailTemplateFolder folders.
-const FOLDER_LISTING_TYPES: Record<string, string[]> = {
+export const FOLDER_LISTING_TYPES: Record<string, string[]> = {
   Report: ['ReportFolder'],
   Dashboard: ['DashboardFolder'],
   EmailTemplate: ['EmailFolder', 'EmailTemplateFolder'],
@@ -21,8 +21,8 @@ const FOLDER_LISTING_TYPES: Record<string, string[]> = {
 };
 
 // Folder that listMetadata never returns, but that holds components (Public Reports, unfiled templates...)
-const UNFILED_PUBLIC_FOLDER = 'unfiled$public';
-const TYPES_WITH_UNFILED_FOLDER = ['Report', 'EmailTemplate', 'Document'];
+export const UNFILED_PUBLIC_FOLDER = 'unfiled$public';
+export const TYPES_WITH_UNFILED_FOLDER = ['Report', 'EmailTemplate', 'Document'];
 
 // A folder type is marked inFolder in the metadata registry (the single source of truth)
 export function isFolderType(type: string): boolean {
