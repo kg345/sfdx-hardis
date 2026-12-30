@@ -218,6 +218,55 @@ describe('Flow Parser - Mermaid Label Sanitization', () => {
 
 });
 
+describe('Flow Parser - Names and labels that look like Mermaid code', () => {
+    const flowWithAction = (name: string, label: string) => `<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>First</name>
+        <label>First</label>
+        <connector>
+            <targetReference>${name}</targetReference>
+        </connector>
+    </actionCalls>
+    <actionCalls>
+        <name>${name}</name>
+        <label>${label}</label>
+    </actionCalls>
+    <start>
+        <connector>
+            <targetReference>${name}</targetReference>
+        </connector>
+    </start>
+    <label>My Flow</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+</Flow>`;
+
+    it('Should draw an element whose name starts with END as any other element', async () => {
+        const lines = (await parseFlow(flowWithAction('ENDORSE_Policy', 'Endorse'), 'mermaid')).uml.split('\n');
+
+        expect(lines).to.include('START -->  ENDORSE_Policy');
+        expect(lines.filter((line) => /^\w+\(/.test(line) && line.startsWith('END'))).to.deep.equal([
+            'ENDORSE_Policy("⚡ <em></em><br/>Endorse"):::actionCalls',
+            'END_ENDORSE_Policy(( END )):::endClass',
+        ]);
+    });
+
+    for (const way of ['TB', 'BT', 'RL', 'LR', 'TD']) {
+        it(`Should not leave direction ${way} in a label`, async () => {
+            const { uml } = await parseFlow(flowWithAction('Turn', `Set direction ${way} now`), 'mermaid');
+
+            expect(uml).to.include(`Turn("⚡ <em></em><br/>Set directio#110; ${way} now"):::actionCalls`);
+        });
+    }
+
+    it('Should keep the word direction in every other label', async () => {
+        const { uml } = await parseFlow(flowWithAction('Turn', 'Set direction to left'), 'mermaid');
+
+        expect(uml).to.include('<br/>Set direction to left"');
+    });
+});
+
 describe('Flow Parser - Connections without a label', () => {
     it('Should draw the connection without an empty label', async () => {
         const { uml } = await parseFlow(`<?xml version="1.0" encoding="UTF-8"?>

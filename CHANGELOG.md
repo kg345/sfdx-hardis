@@ -7,8 +7,10 @@
   - A change in a sharing rule or a custom label is no longer missed when its XML tag has an attribute.
 - Flow diagrams, in the Pull Request comments, the [visual git diff](https://sfdx-hardis.cloudity.com/hardis/project/generate/flow-git-diff/) and the documentation:
   - An element with a new label or type is shown once, as changed, instead of as a new element.
+  - An element that did not change is no longer shown as changed because another one has a name that starts with its name.
   - Wait elements and orchestration stages are drawn, with their connections. Their colors can be [customized](https://sfdx-hardis.cloudity.com/salesforce-project-doc-mermaid-theme/).
-  - An element named `end`, or another word reserved by Mermaid, no longer breaks the diagram, nor does a connection without a label or a label with a line break or `:::`.
+  - An element named `end`, or another word reserved by Mermaid, no longer breaks the diagram, nor does a connection without a label or a label with a line break, `:::` or words such as `direction LR`.
+  - An element whose name starts with `END`, such as `ENDORSE_Policy`, keeps its box and its connection from the start.
 - GitHub:
   - The VS Code extension can [connect with your GitHub CLI login](https://sfdx-hardis.cloudity.com/salesforce-devops-git-tokens/#use-the-github-cli), and the GitHub CLI fallback of coding agents now tells when the GitHub CLI is not logged in to the host.
   - Repositories hosted on GitHub Enterprise Cloud with data residency (`*.ghe.com`) are recognized and reached on their own API, and the new [gitProvider](https://sfdx-hardis.cloudity.com/salesforce-devops-setup-integration-github/#github-enterprise) property declares the git provider of a host that does not name it.

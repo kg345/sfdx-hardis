@@ -111,6 +111,7 @@ function sanitizeMermaidLabel(label: unknown): string {
         .replace(/{/g, '#123;')        // Replace { with #123;
         .replace(/}/g, '#125;')        // Replace } with #125;
         .replace(/:::/g, '#58;#58;#58;') // Replace ::: (class of a box) with #58;#58;#58;
+        .replace(/direction(?=\s+(TB|BT|RL|LR|TD))/g, 'directio#110;') // Mermaid reads "direction LR" as a command, even in a label
         .replace(/\s*[\r\n]\s*/g, ' '); // The diff compares the diagram line by line
 }
 
@@ -334,7 +335,7 @@ async function getMermaidBody(flowMap: FlowMap): Promise<string> {
                 }
                 break;
             case 'start':
-                if (!nextNode.startsWith("END")) {
+                if (!nextNode.startsWith("END_")) {
                     // 'start' may not have a default path 
                     const defaultPathLabel = (node.scheduledPaths.length > 0) ? '|"Run Immediately"|' : "";
                     bodyStr += "START --> " + defaultPathLabel + " " + nextNode + "\n";
@@ -390,7 +391,7 @@ function getMermaidLinkLabel(label: unknown): string {
 }
 
 function manageAddEndNode(nextOrFaultNode: string, endNodeIds: string[]) {
-    if (nextOrFaultNode.startsWith("END")) {
+    if (nextOrFaultNode.startsWith("END_")) {
         endNodeIds.push(nextOrFaultNode);
     }
 }
