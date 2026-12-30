@@ -218,6 +218,44 @@ describe('Flow Parser - Mermaid Label Sanitization', () => {
 
 });
 
+describe('Flow Parser - Connections without a label', () => {
+    it('Should draw the connection without an empty label', async () => {
+        const { uml } = await parseFlow(`<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <decisions>
+        <name>Check</name>
+        <label>Check</label>
+        <rules>
+            <name>Rule_1</name>
+            <connector>
+                <targetReference>Pause</targetReference>
+            </connector>
+        </rules>
+    </decisions>
+    <waits>
+        <name>Pause</name>
+        <label>Pause</label>
+        <waitEvents>
+            <name>Later</name>
+            <connector>
+                <targetReference>Check</targetReference>
+            </connector>
+        </waitEvents>
+    </waits>
+    <label>No labels</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+</Flow>`, 'mermaid');
+
+        expect(uml.split('\n').filter((line) => /^\w+ -/.test(line))).to.deep.equal([
+            'Check --> Pause',
+            'Check --> END_Check',
+            'Pause --> Check',
+            'Pause --> END_Pause',
+        ]);
+    });
+});
+
 describe('Flow Parser - Mermaid Theme Overrides', () => {
     const flowXml = `<?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">

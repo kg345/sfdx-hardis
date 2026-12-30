@@ -109,7 +109,9 @@ function sanitizeMermaidLabel(label: unknown): string {
         .replace(/\[/g, '#91;')        // Replace [ with #91;
         .replace(/]/g, '#93;')         // Replace ] with #93;
         .replace(/{/g, '#123;')        // Replace { with #123;
-        .replace(/}/g, '#125;');       // Replace } with #125;
+        .replace(/}/g, '#125;')        // Replace } with #125;
+        .replace(/:::/g, '#58;#58;#58;') // Replace ::: (class of a box) with #58;#58;#58;
+        .replace(/\s*[\r\n]\s*/g, ' '); // The diff compares the diagram line by line
 }
 
 export async function parseFlow(
@@ -354,12 +356,12 @@ async function getMermaidBody(flowMap: FlowMap): Promise<string> {
                 // rules, or events of a Wait element
                 for (const rule of node.rules) {
                     if (rule.nextNode?.targetReference) {
-                        bodyStr += nodeId + ' --> |"' + sanitizeMermaidLabel(rule.label) + '"| ' + getMermaidNodeId(rule.nextNode.targetReference) + "\n";
+                        bodyStr += nodeId + ' --> ' + getMermaidLinkLabel(rule.label) + getMermaidNodeId(rule.nextNode.targetReference) + "\n";
                     }
                 }
 
                 // default
-                bodyStr += nodeId + ' --> |"' + sanitizeMermaidLabel(node.nextNodeLabel) + '"| ' + nextNode + "\n";
+                bodyStr += nodeId + ' --> ' + getMermaidLinkLabel(node.nextNodeLabel) + nextNode + "\n";
                 manageAddEndNode(nextNode, endNodeIds);
                 if (type === 'waits' && node.faultPath) {
                     bodyStr += nodeId + " -. Fault .->" + faultNode + "\n";
@@ -379,6 +381,12 @@ async function getMermaidBody(flowMap: FlowMap): Promise<string> {
         bodyStr += `${endNodeId}(( END )):::endClass\n`;
     }
     return (bodyStr);
+}
+
+// Mermaid does not draw a diagram with an empty label on a link
+function getMermaidLinkLabel(label: unknown): string {
+    const sanitizedLabel = sanitizeMermaidLabel(label);
+    return sanitizedLabel ? `|"${sanitizedLabel}"| ` : '';
 }
 
 function manageAddEndNode(nextOrFaultNode: string, endNodeIds: string[]) {

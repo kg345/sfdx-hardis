@@ -33,6 +33,17 @@ ${content}
     </${type}>`;
 }
 
+function decision(ruleLabel: string): string {
+    return element('decisions', 'Check', 'Check', `        <defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules>
+            <name>Rule_1</name>
+            <connector>
+                <targetReference>Notify</targetReference>
+            </connector>
+            <label>${ruleLabel}</label>
+        </rules>`);
+}
+
 describe('Flow visual git diff', () => {
     const initialCwd = process.cwd();
     let repoDir: string;
@@ -112,5 +123,31 @@ describe('Flow visual git diff', () => {
             flow(element('actionCalls', 'Notify', 'Notify again'), 'Notify'),
         );
         expect(lines.filter((line) => /^classDef (waits|orchestratedStages)/.test(line))).to.deep.equal([]);
+    });
+
+    it('Should keep the target of a connection whose label holds three colons', async () => {
+        const action = element('actionCalls', 'Notify', 'Notify');
+        const lines = await diffLines(
+            flow([action, decision('Yes')].join('\n'), 'Check'),
+            flow([action, decision('Yes ::: sure')].join('\n'), 'Check'),
+        );
+        expect(lines).to.include('Check ==> |"🟩<b>Yes #58;#58;#58; sure</b>"| Notify');
+    });
+
+    it('Should show a new element whose label holds three colons as added', async () => {
+        const action = element('actionCalls', 'Notify', 'Notify');
+        const lines = await diffLines(
+            flow(action, 'Notify'),
+            flow([action, element('screens', 'Ask', 'Ask ::: now')].join('\n'), 'Notify'),
+        );
+        expect(lines).to.include('Ask(["<b>💻 <em></em><br/>Ask #58;#58;#58; now</b>"]):::screensAdded');
+    });
+
+    it('Should keep an element on one line when its label holds a line break', async () => {
+        const lines = await diffLines(
+            flow(element('actionCalls', 'Notify', 'Notify'), 'Notify'),
+            flow(element('actionCalls', 'Notify', 'Notify\nclick here'), 'Notify'),
+        );
+        expect(lines).to.include('Notify("<b>⚡ <em></em><br/>Notify click here</b>"):::actionCallsChanged');
     });
 });
