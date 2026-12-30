@@ -484,6 +484,7 @@ export async function generateFlowVisualGitDiff(flowFile, commitBefore: string, 
     }
   }
   // uxLog("other", this, JSON.stringify(mixedLines, null, 2));
+  mergeRedefinedMermaidNodes(mixedLines);
   const compareMdLines: string[] = [];
   const linkLines: string[] = [];
   buildFinalCompareMarkdown(mixedLines, compareMdLines, false, false, linkLines, resolvedMermaidTheme);
@@ -723,6 +724,31 @@ async function getFlowXmlBefore(commitBefore: string, flowFile: any, mermaidThem
   }
 }
 
+// An element with another label or type is one changed box, not a removed box and an added one with the same id
+function mergeRedefinedMermaidNodes(mixedLines: any[]) {
+  const getNodeId = (line: string) => line.match(/^(\w+)\W.*:::\w+$/)?.[1];
+  const removedNodes = new Map<string, any>();
+  for (const mixedLine of mixedLines) {
+    const nodeId = getNodeId(mixedLine[1]);
+    if (nodeId && mixedLine[0] === "removed") {
+      removedNodes.set(nodeId, mixedLine);
+    }
+  }
+  for (const mixedLine of [...mixedLines]) {
+    const nodeId = getNodeId(mixedLine[1]);
+    const removedNode = nodeId && mixedLine[0] === "added" ? removedNodes.get(nodeId) : undefined;
+    if (!removedNode || removedNode[1] === mixedLine[1]) {
+      continue;
+    }
+    mixedLine[0] = "changed";
+    mixedLines.splice(mixedLines.indexOf(removedNode), 1);
+    const removedClickPos = mixedLines.findIndex(([lineStatus, line]) => lineStatus === "removed" && line.startsWith(`click ${nodeId} `));
+    if (removedClickPos !== -1) {
+      mixedLines.splice(removedClickPos, 1);
+    }
+  }
+}
+
 function buildFinalCompareMarkdown(mixedLines: any[], compareMdLines, isMermaid, isTableStarted, linkLines, mermaidTheme: ResolvedMermaidTheme) {
   if (mixedLines.length === 0) {
     return;
@@ -900,6 +926,10 @@ function buildFinalCompareMarkdown(mixedLines: any[], compareMdLines, isMermaid,
       const splits = styledLine.split('"');
       styledLine = splits[0] + '"<b>' + splits[1] + '</b>"' + splits[2]
     }
+  }
+  else if (isMermaid === true && status === "changed") {
+    const splits = styledLine.split('"');
+    styledLine = splits[0] + '"<b>' + splits[1] + '</b>"' + splits[2] + "Changed";
   }
   else if (isMermaid === true && currentLine.includes(":::")) {
     // Detect if link line does not change, but its content did
