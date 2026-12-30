@@ -421,3 +421,123 @@ describe('Flow Parser - Wait elements and orchestration stages', () => {
         expect(uml).to.include('classDef orchestratedStages fill:#445566,');
     });
 });
+
+describe('Flow Parser - API names reserved by Mermaid', () => {
+    for (const name of ['end', 'graph', 'flowchart', 'subgraph', 'style', 'linkStyle', 'classDef', 'class', 'click', 'interpolate', 'href', 'call', 'START']) {
+        it(`Should not use ${name} as the id of a box`, async () => {
+            const { uml } = await parseFlow(`<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>${name}</name>
+        <label>Reserved</label>
+        <connector>
+            <targetReference>Each</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Check</targetReference>
+        </faultConnector>
+    </actionCalls>
+    <decisions>
+        <name>Check</name>
+        <label>Check</label>
+        <defaultConnector>
+            <targetReference>${name}</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Rule_1</name>
+            <connector>
+                <targetReference>${name}</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <loops>
+        <name>Each</name>
+        <label>Each</label>
+        <nextValueConnector>
+            <targetReference>${name}</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>${name}</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <recordCreates>
+        <name>Log</name>
+        <label>Log</label>
+        <connector>
+            <targetReference>${name}</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>${name}</targetReference>
+        </faultConnector>
+    </recordCreates>
+    <start>
+        <connector>
+            <targetReference>${name}</targetReference>
+        </connector>
+        <scheduledPaths>
+            <name>Later</name>
+            <label>Later</label>
+            <connector>
+                <targetReference>${name}</targetReference>
+            </connector>
+        </scheduledPaths>
+    </start>
+    <label>Reserved names</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+</Flow>`, 'mermaid');
+            const lines = uml.split('\n');
+
+            expect(lines).to.include(`${name}_("⚡ <em></em><br/>Reserved"):::actionCalls`);
+            expect(lines.some((line) => line.startsWith(`click ${name}_ "#${name.toLowerCase()}" `)), 'The link to the details is missing').to.equal(true);
+            expect(lines.filter((line) => /^\w+ -/.test(line))).to.deep.equal([
+                `${name}_ --> Each`,
+                `${name}_ -. Fault .->Check`,
+                `Check --> |"Yes"| ${name}_`,
+                `Check --> |"No"| ${name}_`,
+                `Each --> |"For Each"|${name}_`,
+                `Each ---> |"After Last"|${name}_`,
+                `Log --> ${name}_`,
+                `Log -. Fault .->${name}_`,
+                `START --> |"Run Immediately"| ${name}_`,
+                `START --> |"Later"| ${name}_`,
+            ]);
+            expect(uml).to.include(`### ${name}\n`);
+        });
+    }
+
+    it('Should keep every other API name as the id of its box', async () => {
+        const { uml } = await parseFlow(`<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>end_call</name>
+        <label>End</label>
+    </actionCalls>
+    <startElementReference>end_call</startElementReference>
+    <label>Start reference</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+</Flow>`, 'mermaid');
+
+        expect(uml).to.include('START --> end_call\n');
+        expect(uml).to.include('\nend_call(');
+    });
+
+    it('Should link the start of an older flow to the box of a reserved name', async () => {
+        const { uml } = await parseFlow(`<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>end</name>
+        <label>End</label>
+    </actionCalls>
+    <startElementReference>end</startElementReference>
+    <label>Start reference</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+</Flow>`, 'mermaid');
+
+        expect(uml).to.include('START --> end_\n');
+    });
+});

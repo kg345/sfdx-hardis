@@ -43,6 +43,9 @@ const FLOW_NODE_TYPES = [
 
 type FlowNodeType = typeof FLOW_NODE_TYPES[number];
 
+// Words that Mermaid does not accept as the id of a box, and START, the id of the box of the start
+const RESERVED_NODE_IDS = ['call', 'class', 'classDef', 'click', 'end', 'flowchart', 'graph', 'href', 'interpolate', 'linkStyle', 'START', 'style', 'subgraph'];
+
 /**
  * Sanitizes a label for use in Mermaid diagrams by escaping special characters
  * that could break the Mermaid syntax (quotes, backticks, angle brackets, etc.)
@@ -83,6 +86,11 @@ function normalizeMermaidLabel(label: unknown): string {
         return JSON.stringify(labelObject);
     }
     return String(label);
+}
+
+// An API name can not end with "_": the id is never the name of another element
+function getMermaidNodeId(elementName: string): string {
+    return RESERVED_NODE_IDS.includes(elementName) ? `${elementName}_` : elementName;
 }
 
 function sanitizeMermaidLabel(label: unknown): string {
@@ -293,11 +301,12 @@ async function getMermaidBody(flowMap: FlowMap): Promise<string> {
     for (const property in flowMap) {
         const node = flowMap[property];
         const type = node.type;
-        let nextNode = node.nextNode ? node.nextNode : "END"
+        const nodeId = getMermaidNodeId(node.name);
+        let nextNode = node.nextNode ? getMermaidNodeId(node.nextNode) : "END"
         if (nextNode === "END") {
             nextNode = "END_" + node.name;
         }
-        let faultNode = node.faultPath ? node.faultPath : "END"
+        let faultNode = node.faultPath ? getMermaidNodeId(node.faultPath) : "END"
         if (faultNode === "END") {
             faultNode = "END_" + node.name;
         }
@@ -315,10 +324,10 @@ async function getMermaidBody(flowMap: FlowMap): Promise<string> {
             case 'recordUpdates':
             case 'screens':
             case 'transforms':
-                bodyStr += node.name + " --> " + nextNode + "\n";
+                bodyStr += nodeId + " --> " + nextNode + "\n";
                 manageAddEndNode(nextNode, endNodeIds);
                 if (node.faultPath) {
-                    bodyStr += node.name + " -. Fault .->" + faultNode + "\n";
+                    bodyStr += nodeId + " -. Fault .->" + faultNode + "\n";
                     manageAddEndNode(faultNode, endNodeIds);
                 }
                 break;
@@ -332,7 +341,7 @@ async function getMermaidBody(flowMap: FlowMap): Promise<string> {
                 for (const path of node.scheduledPaths) {
                     path.label = (path.label) ? path.label : 'Run Immediately';
                     if (path?.connector?.targetReference) {
-                        bodyStr += 'START --> |"' + sanitizeMermaidLabel(path.label) + '"| ' + path.connector.targetReference + "\n";
+                        bodyStr += 'START --> |"' + sanitizeMermaidLabel(path.label) + '"| ' + getMermaidNodeId(path.connector.targetReference) + "\n";
                     }
                     else if (nextNode) {
                         bodyStr += 'START --> |"' + sanitizeMermaidLabel(path.label) + '"| ' + nextNode + "\n";
@@ -345,24 +354,24 @@ async function getMermaidBody(flowMap: FlowMap): Promise<string> {
                 // rules, or events of a Wait element
                 for (const rule of node.rules) {
                     if (rule.nextNode?.targetReference) {
-                        bodyStr += node.name + ' --> |"' + sanitizeMermaidLabel(rule.label) + '"| ' + rule.nextNode.targetReference + "\n";
+                        bodyStr += nodeId + ' --> |"' + sanitizeMermaidLabel(rule.label) + '"| ' + getMermaidNodeId(rule.nextNode.targetReference) + "\n";
                     }
                 }
 
                 // default
-                bodyStr += node.name + ' --> |"' + sanitizeMermaidLabel(node.nextNodeLabel) + '"| ' + nextNode + "\n";
+                bodyStr += nodeId + ' --> |"' + sanitizeMermaidLabel(node.nextNodeLabel) + '"| ' + nextNode + "\n";
                 manageAddEndNode(nextNode, endNodeIds);
                 if (type === 'waits' && node.faultPath) {
-                    bodyStr += node.name + " -. Fault .->" + faultNode + "\n";
+                    bodyStr += nodeId + " -. Fault .->" + faultNode + "\n";
                 }
                 break;
             case 'loops':
-                loopNextNode = node.nextValueConnector;
-                bodyStr += node.name + ' --> |"For Each"|' + loopNextNode + "\n";
-                bodyStr += node.name + ' ---> |"After Last"|' + node.nextNode + "\n";
+                loopNextNode = getMermaidNodeId(node.nextValueConnector);
+                bodyStr += nodeId + ' --> |"For Each"|' + loopNextNode + "\n";
+                bodyStr += nodeId + ' ---> |"After Last"|' + getMermaidNodeId(node.nextNode) + "\n";
                 break;
             case 'subflows':
-                bodyStr += node.name + " --> " + nextNode + "\n";
+                bodyStr += nodeId + " --> " + nextNode + "\n";
                 manageAddEndNode(nextNode, endNodeIds);
         }
     }
@@ -397,7 +406,7 @@ async function getNodeDefStr(
         nodeDefStr += `START(["${startNodeLabel}"]):::startClass\n`
         nodeDefStr += `click START "#general-information" "${startFingerPrint}"\n\n`;
         if (startElementReference) {
-            nodeDefStr += `START --> ${startElementReference}\n`
+            nodeDefStr += `START --> ${getMermaidNodeId(startElementReference)}\n`
         }
     }
     const allproperties = Object.keys(flowMap);
@@ -426,12 +435,13 @@ async function getNodeDefStr(
                 ?? "";
         }
         // Create Mermaid Lines
+        const nodeId = getMermaidNodeId(property);
         // Mermaid node
-        nodeDefStr += property + (nodeConfig[type].mermaidOpen || "") + '"' + icon + " <em>" + label + "</em><br/>" + sanitizeMermaidLabel(flowMap[property].label) + '"' + (nodeConfig[type].mermaidClose || "") + ':::' + type + "\n"
+        nodeDefStr += nodeId + (nodeConfig[type].mermaidOpen || "") + '"' + icon + " <em>" + label + "</em><br/>" + sanitizeMermaidLabel(flowMap[property].label) + '"' + (nodeConfig[type].mermaidClose || "") + ':::' + type + "\n"
         // Remove not relevant properties from node display
         const nodeSimplified = simplifyNode(flowMap[property]?.flowNodeDescription || flowMap[property]);
         // Mermaid compare node
-        const tooltipClassMermaid = `click ${property} "#${property.toLowerCase()}" "${fingerprint32(JSON.stringify(nodeSimplified))}"`;
+        const tooltipClassMermaid = `click ${nodeId} "#${property.toLowerCase()}" "${fingerprint32(JSON.stringify(nodeSimplified))}"`;
         nodeDefStr += tooltipClassMermaid + "\n\n"
         // Markdown details
         nodeDetailMd += `### ${property}\n\n` + flowNodeToMarkdown(nodeSimplified, allproperties);
