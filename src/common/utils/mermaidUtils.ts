@@ -940,7 +940,7 @@ function buildFinalCompareMarkdown(mixedLines: any[], compareMdLines, isMermaid,
     const splits = currentLine.split(/[[({]/);
     if (splits.length > 1) {
       const boxName = splits[0];
-      const changed = mixedLines.filter(([lineStatus, line]) => { return line.startsWith(`click ${boxName}`) && ["added", "removed"].includes(lineStatus) }).length;
+      const changed = mixedLines.filter(([lineStatus, line]) => { return line.startsWith(`click ${boxName} `) && ["added", "removed"].includes(lineStatus) }).length;
       if (changed > 0) {
         styledLine = styledLine + "Changed"
         if (styledLine.split('"').length === 3) {
@@ -948,7 +948,7 @@ function buildFinalCompareMarkdown(mixedLines: any[], compareMdLines, isMermaid,
           styledLine = splits[0] + '"<b>' + splits[1] + '</b>"' + splits[2]
         }
         // Remove "removed" line from mixedLines
-        const removedNodePos = mixedLines.findIndex(([lineStatus, line]) => { return line.startsWith(`click ${boxName}`) && lineStatus === "removed" });
+        const removedNodePos = mixedLines.findIndex(([lineStatus, line]) => { return line.startsWith(`click ${boxName} `) && lineStatus === "removed" });
         if (removedNodePos !== -1) {
           mixedLines.splice(removedNodePos, 1);
         }

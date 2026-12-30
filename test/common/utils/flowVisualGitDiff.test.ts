@@ -150,4 +150,22 @@ describe('Flow visual git diff', () => {
         );
         expect(lines).to.include('Notify("<b>⚡ <em></em><br/>Notify click here</b>"):::actionCallsChanged');
     });
+
+    it('Should not show an element as changed when only an element whose name starts with its name changed', async () => {
+        const set = element('actionCalls', 'Set', 'Set');
+        const lines = await diffLines(
+            flow([set, element('actionCalls', 'Set_More', 'More', '        <actionName>First</actionName>')].join('\n'), 'Set'),
+            flow([set, element('actionCalls', 'Set_More', 'More', '        <actionName>Second</actionName>')].join('\n'), 'Set'),
+        );
+        expect(lines).to.include('Set("⚡ <em></em><br/>Set"):::actionCalls');
+        expect(lines).to.include('Set_More("<b>⚡ <em></em><br/>More</b>"):::actionCallsChanged');
+    });
+
+    it('Should not show the start as changed when only an element named START changed', async () => {
+        const lines = await diffLines(
+            flow(element('actionCalls', 'START', 'Begin', '        <actionName>First</actionName>'), 'START'),
+            flow(element('actionCalls', 'START', 'Begin', '        <actionName>Second</actionName>'), 'START'),
+        );
+        expect(lines.filter((line) => /^START_?\(/.test(line)).map((line) => line.split(':::')[1])).to.deep.equal(['startClass', 'actionCallsChanged']);
+    });
 });
