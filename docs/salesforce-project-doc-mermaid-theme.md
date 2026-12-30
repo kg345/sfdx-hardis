@@ -34,6 +34,8 @@ Node overrides can be defined with the following keys:
 - `startClass`
 - `endClass`
 - `transforms`
+- `orchestratedStages`
+- `waits`
 
 Diff overrides can be defined with:
 

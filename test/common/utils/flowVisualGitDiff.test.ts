@@ -94,4 +94,23 @@ describe('Flow visual git diff', () => {
         expect(lines).to.include('Notify("<i>⚡ <em></em><br/>Notify</i>"):::actionCallsRemoved');
         expect(lines).to.include('Notify_Team("<b>⚡ <em></em><br/>Notify</b>"):::actionCallsAdded');
     });
+
+    it('Should color the added, removed and changed Wait elements and orchestration stages', async () => {
+        const lines = await diffLines(
+            flow([element('orchestratedStages', 'Stage_1', 'Stage 1'), element('waits', 'Wait_1', 'Wait 1')].join('\n'), 'Wait_1'),
+            flow([element('orchestratedStages', 'Stage_1', 'First stage'), element('waits', 'Wait_2', 'Wait 2')].join('\n'), 'Wait_2'),
+        );
+        expect(lines.filter((line) => /^(Stage|Wait)_\d[[({]/.test(line)).map((line) => line.split(':::')[1])).to.deep.equal(['orchestratedStagesChanged', 'waitsRemoved', 'waitsAdded']);
+        for (const className of ['orchestratedStagesChanged', 'waitsRemoved', 'waitsAdded']) {
+            expect(lines.some((line) => line.startsWith(`classDef ${className} `)), `No color for ${className}`).to.equal(true);
+        }
+    });
+
+    it('Should not declare the colors of Wait elements and stages in a flow without them', async () => {
+        const lines = await diffLines(
+            flow(element('actionCalls', 'Notify', 'Notify'), 'Notify'),
+            flow(element('actionCalls', 'Notify', 'Notify again'), 'Notify'),
+        );
+        expect(lines.filter((line) => /^classDef (waits|orchestratedStages)/.test(line))).to.deep.equal([]);
+    });
 });

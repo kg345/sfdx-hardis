@@ -328,3 +328,96 @@ describe('Flow Parser - Mermaid Theme Overrides', () => {
         expect(result.uml).to.include('classDef recordRollbacks fill:#FFF8C9,color:black,text-decoration:none,max-height:100px');
     });
 });
+
+describe('Flow Parser - Wait elements and orchestration stages', () => {
+    const flowXml = `<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <orchestratedStages>
+        <name>Approval</name>
+        <label>Approval stage</label>
+        <connector>
+            <targetReference>Wait_For_Reply</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Log_Error</targetReference>
+        </faultConnector>
+        <stageSteps>
+            <name>Step_1</name>
+            <actionName>Approve</actionName>
+            <actionType>stepInteractive</actionType>
+            <label>Step 1</label>
+        </stageSteps>
+    </orchestratedStages>
+    <recordCreates>
+        <name>Log_Error</name>
+        <label>Log Error</label>
+    </recordCreates>
+    <start>
+        <connector>
+            <targetReference>Approval</targetReference>
+        </connector>
+    </start>
+    <waits>
+        <name>Wait_For_Reply</name>
+        <label>Wait for the reply</label>
+        <defaultConnectorLabel>No event</defaultConnectorLabel>
+        <faultConnector>
+            <targetReference>Log_Error</targetReference>
+        </faultConnector>
+        <waitEvents>
+            <name>Reply</name>
+            <connector>
+                <targetReference>Approval</targetReference>
+            </connector>
+            <label>Reply &quot;received&quot;</label>
+        </waitEvents>
+        <waitEvents>
+            <name>Timeout</name>
+            <connector>
+                <targetReference>Log_Error</targetReference>
+            </connector>
+            <label>3 days</label>
+        </waitEvents>
+    </waits>
+    <label>Approval</label>
+    <processType>Orchestrator</processType>
+    <status>Active</status>
+</Flow>`;
+
+    it('Should draw them with their connections', async () => {
+        const lines = (await parseFlow(flowXml, 'mermaid')).uml.split('\n');
+
+        expect(lines).to.include('Approval["📋 <em></em><br/>Approval stage"]:::orchestratedStages');
+        expect(lines).to.include('Wait_For_Reply("⏳ <em></em><br/>Wait for the reply"):::waits');
+        expect(lines.filter((line) => /^\w+ -/.test(line) || /^END_/.test(line))).to.deep.equal([
+            'Approval --> Wait_For_Reply',
+            'Approval -. Fault .->Log_Error',
+            'Log_Error --> END_Log_Error',
+            'START -->  Approval',
+            'Wait_For_Reply --> |"Reply #quot;received#quot;"| Approval',
+            'Wait_For_Reply --> |"3 days"| Log_Error',
+            'Wait_For_Reply --> |"No event"| END_Wait_For_Reply',
+            'Wait_For_Reply -. Fault .->Log_Error',
+            'END_Log_Error(( END )):::endClass',
+            'END_Wait_For_Reply(( END )):::endClass',
+        ]);
+        expect(lines).to.include('classDef waits fill:#FBEED7,color:black,text-decoration:none,max-height:100px');
+        expect(lines).to.include('classDef orchestratedStages fill:#DFF6FF,color:black,text-decoration:none,max-height:100px');
+    });
+
+    it('Should describe them in the details of the elements', async () => {
+        const { uml } = await parseFlow(flowXml, 'mermaid');
+
+        expect(uml).to.include('### Approval\n');
+        expect(uml).to.include('|Type|Orchestrated Stage|');
+        expect(uml).to.include('### Wait_For_Reply\n');
+        expect(uml).to.include('|Type|Wait|');
+    });
+
+    it('Should use the colors of the project for them', async () => {
+        const { uml } = await parseFlow(flowXml, 'mermaid', { mermaidTheme: { waitColor: '112233', orchestratedStages: { background: '445566' } } });
+
+        expect(uml).to.include('classDef waits fill:#112233,');
+        expect(uml).to.include('classDef orchestratedStages fill:#445566,');
+    });
+});

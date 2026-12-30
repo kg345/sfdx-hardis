@@ -1,10 +1,10 @@
-import { resolveMermaidTheme, type MermaidNodeConfig, type ResolvedMermaidTheme } from "./renderConfig.js";
+import { NODE_TYPES_DECLARED_WHEN_USED, resolveMermaidTheme, type MermaidNodeConfig, type ResolvedMermaidTheme } from "./renderConfig.js";
 
 import { getLargeXmlParser } from '../xmlUtils.js';
 import { CONSTANTS } from "../../../config/index.js";
 import { getCurrentGitBranch } from "../index.js";
 import { fingerprint32 } from '../farmhashFingerprint.js';
-import { buildCustomMarkdownTable, buildGenericMarkdownTable, flowNodeToMarkdown, handleFilterItems, handleInputParameters, handleprocessMetadataValues, handleSchedule, handleScheduledPaths, mdEndSection, simplifyNode, stringifyValue } from "./nodeFormatUtils.js";
+import { buildCustomMarkdownTable, buildGenericMarkdownTable, flowNodeToMarkdown, handleFilterItems, handleInputParameters, handleprocessMetadataValues, handleSchedule, handleScheduledPaths, getElementAsArray, mdEndSection, simplifyNode, stringifyValue } from "./nodeFormatUtils.js";
 
 interface FlowMap {
     "description"?: string;
@@ -29,6 +29,7 @@ const FLOW_NODE_TYPES = [
     'collectionProcessors',
     'decisions',
     'loops',
+    'orchestratedStages',
     'recordCreates',
     'recordDeletes',
     'recordLookups',
@@ -36,7 +37,8 @@ const FLOW_NODE_TYPES = [
     'recordUpdates',
     'screens',
     'subflows',
-    'transforms'
+    'transforms',
+    'waits'
 ] as const;
 
 type FlowNodeType = typeof FLOW_NODE_TYPES[number];
@@ -158,6 +160,7 @@ async function createFlowMap(flowObj: any): Promise<FlowMap> {
                 if (el.name) {
                     let nextNode;
                     let tmpRules;
+                    let waitEvents;
                     switch (property) {
                         case 'decisions':
                             nextNode = (el.defaultConnector) ? el.defaultConnector.targetReference : "END";
@@ -170,6 +173,10 @@ async function createFlowMap(flowObj: any): Promise<FlowMap> {
                                     nextNodeLabel: el.defaultConnectorLabel,
                                 }
                             });
+                            break;
+                        case 'waits':
+                            nextNode = el.defaultConnector?.targetReference;
+                            waitEvents = getElementAsArray(el, 'waitEvents').map((waitEvent: any) => ({ label: waitEvent.label, nextNode: waitEvent.connector }));
                             break;
                         case 'loops':
                             nextNode = (el.noMoreValuesConnector) ? el.noMoreValuesConnector.targetReference : "END";
@@ -191,7 +198,7 @@ async function createFlowMap(flowObj: any): Promise<FlowMap> {
                             nextNodeLabel: el.defaultConnectorLabel,
                             nextValueConnector: (el.nextValueConnector) ?
                                 el.nextValueConnector.targetReference : null,
-                            rules: el.rules2,
+                            rules: el.rules2 ?? waitEvents,
                             elementSubtype: el.elementSubtype,
                             actionType: el.actionType,
                             flowNodeDescription: el
@@ -257,7 +264,7 @@ async function generateMermaidContent(
     const textTemplates = getTemplatesMd(flowMap.textTemplates || []);
     const mdStart = "## Flow Diagram\n\n```mermaid\n";
     const { nodeDefStr, nodeDetailMd } = await getNodeDefStr(flowMap, flowType, startFingerPrint, startNodeLabel, startElementReference, mermaidTheme, options);
-    const mdClasses = getMermaidClasses(mermaidTheme) + "\n\n";
+    const mdClasses = getMermaidClasses(mermaidTheme, flowMap) + "\n\n";
     const mdBody = await getMermaidBody(flowMap) + "\n\n";
     const mdEnd = "```\n\n<!-- Flow description -->\n\n";
     const currentBranch = await getCurrentGitBranch();
@@ -300,6 +307,7 @@ async function getMermaidBody(flowMap: FlowMap): Promise<string> {
             case 'assignments':
             case 'collectionProcessors':
             case 'customErrors':
+            case 'orchestratedStages':
             case 'recordCreates':
             case 'recordDeletes':
             case 'recordLookups':
@@ -333,7 +341,8 @@ async function getMermaidBody(flowMap: FlowMap): Promise<string> {
 
                 break;
             case 'decisions':
-                // rules
+            case 'waits':
+                // rules, or events of a Wait element
                 for (const rule of node.rules) {
                     if (rule.nextNode?.targetReference) {
                         bodyStr += node.name + ' --> |"' + sanitizeMermaidLabel(rule.label) + '"| ' + rule.nextNode.targetReference + "\n";
@@ -343,6 +352,9 @@ async function getMermaidBody(flowMap: FlowMap): Promise<string> {
                 // default
                 bodyStr += node.name + ' --> |"' + sanitizeMermaidLabel(node.nextNodeLabel) + '"| ' + nextNode + "\n";
                 manageAddEndNode(nextNode, endNodeIds);
+                if (type === 'waits' && node.faultPath) {
+                    bodyStr += node.name + " -. Fault .->" + faultNode + "\n";
+                }
                 break;
             case 'loops':
                 loopNextNode = node.nextValueConnector;
@@ -537,9 +549,13 @@ function buildMermaidClassStyle(propertyConfig: MermaidNodeConfig): string {
     return styleParts.join(",");
 }
 
-function getMermaidClasses(mermaidTheme: ResolvedMermaidTheme): string {
+function getMermaidClasses(mermaidTheme: ResolvedMermaidTheme, flowMap: FlowMap): string {
     let classStr = "";
+    const usedTypes = Object.values(flowMap).map((node) => node?.type);
     for (const property of Object.keys(mermaidTheme.nodeConfig) as Array<keyof typeof mermaidTheme.nodeConfig>) {
+        if (NODE_TYPES_DECLARED_WHEN_USED.includes(property) && !usedTypes.includes(property)) {
+            continue;
+        }
         classStr += "classDef " + property + " " + buildMermaidClassStyle(mermaidTheme.nodeConfig[property] as MermaidNodeConfig) + "\n";
     }
     return classStr;

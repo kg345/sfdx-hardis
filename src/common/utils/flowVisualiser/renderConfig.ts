@@ -161,7 +161,26 @@ export const NODE_CONFIG = {
 		mermaidClose: "}}",
 		mermaidOpen: "{{"
 	},
+	'orchestratedStages': {
+		background: "#DFF6FF", // Pale sky blue (harmonized with screens)
+		color: "black",
+		label: "",
+		mermaidIcon: "📋",
+		mermaidClose: "]",
+		mermaidOpen: "["
+	},
+	'waits': {
+		background: "#FBEED7", // Light beige (harmonized with assignments)
+		color: "black",
+		label: "",
+		mermaidIcon: "⏳",
+		mermaidClose: ")",
+		mermaidOpen: "("
+	},
 } satisfies Record<string, MermaidNodeRenderConfig>;
+
+// Rare in a flow: their colors are declared only in the diagrams that show them
+export const NODE_TYPES_DECLARED_WHEN_USED = ['orchestratedStages', 'waits'];
 
 export const MERMAID_DIFF_CONFIG = {
 	added: {
@@ -222,6 +241,8 @@ const MERMAID_THEME_NODE_ALIAS_MAP = {
 	decisions: "decisions",
 	loop: "loops",
 	loops: "loops",
+	orchestratedStage: "orchestratedStages",
+	orchestratedStages: "orchestratedStages",
 	recordCreate: "recordCreates",
 	recordCreates: "recordCreates",
 	recordDelete: "recordDeletes",
@@ -244,6 +265,8 @@ const MERMAID_THEME_NODE_ALIAS_MAP = {
 	endClass: "endClass",
 	transform: "transforms",
 	transforms: "transforms",
+	wait: "waits",
+	waits: "waits",
 } as const satisfies Record<string, MermaidNodeKey>;
 
 const MERMAID_THEME_DIFF_ALIAS_MAP = {

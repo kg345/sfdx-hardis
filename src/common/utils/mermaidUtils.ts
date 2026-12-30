@@ -15,7 +15,7 @@ import { generatePdfFileFromMarkdown } from "./markdownUtils.js";
 import { DocBuilderFlow } from "../docBuilder/docBuilderFlow.js";
 import { includeFromFile, isDocProtected, withDocProtectionHeader } from "../docBuilder/docUtils.js";
 import { t } from './i18n.js';
-import { resolveMermaidTheme, type ResolvedMermaidTheme } from "./flowVisualiser/renderConfig.js";
+import { NODE_TYPES_DECLARED_WHEN_USED, resolveMermaidTheme, type ResolvedMermaidTheme } from "./flowVisualiser/renderConfig.js";
 
 interface FlowDocGenerationOptions {
   collapsedDetails: boolean;
@@ -354,7 +354,7 @@ export async function convertMermaidBlocksToImages(
   return { markdownWithImages, mermaidImages, mermaidResults };
 }
 
-export function getMermaidExtraClasses(mermaidTheme?: unknown) {
+export function getMermaidExtraClasses(mermaidTheme?: unknown, otherNodeTypes: string[] = []) {
   const resolvedMermaidTheme = isResolvedMermaidTheme(mermaidTheme)
     ? mermaidTheme
     : resolveMermaidTheme(mermaidTheme);
@@ -377,7 +377,8 @@ export function getMermaidExtraClasses(mermaidTheme?: unknown) {
     'screensAdded',
     'subflowsAdded',
     'startClassAdded',
-    'transformsAdded'
+    'transformsAdded',
+    ...otherNodeTypes.map((nodeType) => `${nodeType}Added`)
   ];
 
   const removedClasses = [
@@ -395,7 +396,8 @@ export function getMermaidExtraClasses(mermaidTheme?: unknown) {
     'screensRemoved',
     'subflowsRemoved',
     'startClassRemoved',
-    'transformsRemoved'
+    'transformsRemoved',
+    ...otherNodeTypes.map((nodeType) => `${nodeType}Removed`)
   ];
 
   const changedClasses = [
@@ -413,7 +415,8 @@ export function getMermaidExtraClasses(mermaidTheme?: unknown) {
     'screensChanged',
     'subflowsChanged',
     'startClassChanged',
-    'transformsChanged'
+    'transformsChanged',
+    ...otherNodeTypes.map((nodeType) => `${nodeType}Changed`)
   ];
 
   const formatClasses = (classList, style) =>
@@ -759,7 +762,8 @@ function buildFinalCompareMarkdown(mixedLines: any[], compareMdLines, isMermaid,
   if (isMermaid === false && currentLine.includes("```mermaid")) {
     isMermaid = true;
   } else if (isMermaid === true && currentLine.includes("```")) {
-    compareMdLines.push(...getMermaidExtraClasses(mermaidTheme).split("\n"));
+    const usedNodeTypes = NODE_TYPES_DECLARED_WHEN_USED.filter((nodeType) => compareMdLines.some((line) => line.includes(`:::${nodeType}`)));
+    compareMdLines.push(...getMermaidExtraClasses(mermaidTheme, usedNodeTypes).split("\n"));
     // Build link positions
     let pos = 0;
     const positions = {
